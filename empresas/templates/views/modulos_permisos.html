@@ -1,4 +1,3 @@
-
 {% extends 'master.html' %}
 
 {% block title %}
@@ -14,10 +13,8 @@ Asignación de usuarios | Dodo ERP
 
         <div class="dodo-page-header-left">
 
-            <a href="{% url 'core:aplicaiones' %}"
-               class="dodo-btn-back"
-               title="Volver a Aplicaciones"
-               aria-label="Volver a Aplicaciones">
+            <a href="{% url 'core:aplicaiones' %}" class="dodo-btn-back" title="Volver a Aplicaciones"
+                aria-label="Volver a Aplicaciones">
 
                 <i class="bi bi-arrow-left"></i>
                 <span>Volver</span>
@@ -43,10 +40,9 @@ Asignación de usuarios | Dodo ERP
 
         <!-- ENCABEZADO DEL PANEL -->
         <div class="px-3 py-2 d-flex justify-content-between align-items-center"
-             style="background-color: var(--erp-surface-subtle); border-bottom: 1px solid var(--erp-border);">
+            style="background-color: var(--erp-surface-subtle); border-bottom: 1px solid var(--erp-border);">
 
-            <h2 class="mb-0 fw-semibold"
-                style="font-size: 0.875rem; color: var(--erp-text-primary);">
+            <h2 class="mb-0 fw-semibold" style="font-size: 0.875rem; color: var(--erp-text-primary);">
 
                 Asignación de módulos y permisos
 
@@ -55,38 +51,55 @@ Asignación de usuarios | Dodo ERP
         </div>
 
         <!-- BUSCADOR -->
+        <!-- BUSCADOR Y SELECCIÓN DE EMPLEADO -->
         <div class="p-3" style="border-bottom: 1px solid var(--erp-border);">
 
             <div class="row g-2 align-items-center">
 
-                <div class="col-12 col-md-9">
+                <div class="col-12 col-md-6">
 
-                    <div class="input-group input-group-sm">
+                    <label class="form-label fw-semibold">
+                        Seleccionar trabajador
+                    </label>
 
-                        <span class="input-group-text bg-white"
-                              style="border-color: var(--erp-input-border);">
+                    <select name="empleado" id="empleado" class="form-select" required>
 
-                            <i class="bi bi-search text-muted"></i>
+                        <option value="">Seleccione un trabajador</option>
 
-                        </span>
+                        {% for trabajador in trabajadores_sin_permisos %}
 
-                        <input type="search"
-                               class="form-control border-start-0 ps-0"
-                               placeholder="Buscar empleado por nombre...">
+                        <option value="{{ trabajador.id }}">
+                            {{ trabajador.nombre_empleado }}
+                        </option>
 
-                    </div>
+                        {% empty %}
+
+                        <option value="" disabled>
+                            No hay trabajadores pendientes
+                        </option>
+
+                        {% endfor %}
+
+                    </select>
 
                 </div>
 
-                <div class="col-12 col-md-3">
+                <div class="col-12 col-md-6">
 
-                    <button type="button"
-                            class="btn dodo-btn-primary w-100">
-
-                        <i class="bi bi-search me-1"></i>
+                    <label class="form-label fw-semibold">
                         Buscar empleado
+                    </label>
 
-                    </button>
+                    <div class="input-group">
+
+                        <input type="search" class="form-control" placeholder="Buscar empleado por nombre...">
+
+                        <button type="button" class="btn dodo-btn-primary">
+                            <i class="bi bi-search me-1"></i>
+                            Buscar
+                        </button>
+
+                    </div>
 
                 </div>
 
@@ -126,9 +139,7 @@ Asignación de usuarios | Dodo ERP
                         <tr>
 
                             <td class="text-center">
-                                <input type="checkbox"
-                                       name="modulo_{{ modulo.id }}"
-                                       value="1">
+                                <input type="checkbox" name="modulo_{{ modulo.id }}" value="1">
                             </td>
 
                             <td class="fw-semibold">
@@ -183,7 +194,7 @@ Asignación de usuarios | Dodo ERP
 
             <!-- PIE DEL PANEL -->
             <div class="px-3 py-3 d-flex justify-content-between align-items-center"
-                 style="background-color: var(--erp-surface-subtle); border-top: 1px solid var(--erp-border);">
+                style="background-color: var(--erp-surface-subtle); border-top: 1px solid var(--erp-border);">
 
                 <span style="font-size: 0.75rem; color: var(--erp-text-muted);">
                     Configuración de permisos del empleado.

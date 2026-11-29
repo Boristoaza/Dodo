@@ -4,14 +4,19 @@ from django.contrib.auth.decorators import login_required
 from django.contrib.auth.models import User
 from django.contrib import messages
 
-from .models import Empresas, Sucursales, Empleados 
-from usuarios.models import Roles , Modulos
+from .models import Empresas, Sucursales, Empleados
+from usuarios.models import Roles , Modulos  , Modulos_permisos
 
 
 
 
 @login_required
 def empresa_view(request):
+    permisos = Modulos_permisos.objects.values()
+    print(permisos)
+
+    for i in permisos:
+        print(i)
     return render(request, 'views/empresa.html')
 
 
@@ -53,7 +58,7 @@ def crear_sucursal_view(request):
 
 @login_required
 def listar_empleados(request):
-    empleado = Empleados.objects.all() 
+    empleado = Empleados.objects.all()
     contexto = {'empleados':empleado}
     return render(request, 'views/listar_empleados.html',contexto)
 
@@ -113,36 +118,33 @@ def registrar_empleados(request):
 
 def asig_modulos_permisos(request):
     modulos = Modulos.objects.filter(estado=True)
-    
+
     if request.method == 'POST':
+
+        permisos = {}
 
         for modulo in modulos:
 
             modulo_activo = request.POST.get(f'modulo_{modulo.id}')
 
-            consultar = request.POST.get(f'consultar_{modulo.id}')
-            crear = request.POST.get(f'crear_{modulo.id}')
-            editar = request.POST.get(f'editar_{modulo.id}')
-            eliminar = request.POST.get(f'eliminar_{modulo.id}')
-            aprobar = request.POST.get(f'aprobar_{modulo.id}')
-            anular = request.POST.get(f'anular_{modulo.id}')
-            exportar = request.POST.get(f'exportar_{modulo.id}')
+            if modulo_activo:
 
-            print(f'Módulo: {modulo.nombre}')
-            print(f'Activo: {modulo_activo}')
-            print(f'Consultar: {consultar}')
-            print(f'Crear: {crear}')
-            print(f'Editar: {editar}')
-            print(f'Eliminar: {eliminar}')
-            print(f'Aprobar: {aprobar}')
-            print(f'Anular: {anular}')
-            print(f'Exportar: {exportar}')
-            print('---------------------------')
+                permisos[modulo.nombre] = {
+                    'consultar': request.POST.get(f'consultar_{modulo.id}') == 'on',
+                    'crear': request.POST.get(f'crear_{modulo.id}') == 'on',
+                    'editar': request.POST.get(f'editar_{modulo.id}') == 'on',
+                    'eliminar': request.POST.get(f'eliminar_{modulo.id}') == 'on',
+                    'aprobar': request.POST.get(f'aprobar_{modulo.id}') == 'on',
+                    'anular': request.POST.get(f'anular_{modulo.id}') == 'on',
+                    'exportar': request.POST.get(f'exportar_{modulo.id}') == 'on'
+                }
+
+        Modulos_permisos.objects.create(
+            permisos=permisos
+        )
 
     contexto = {
         'modulos': modulos
     }
 
-
-
-    return render(request,'views/modulos_permisos.html', contexto)
+    return render(request, 'views/modulos_permisos.html', contexto)

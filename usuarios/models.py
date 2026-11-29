@@ -77,20 +77,40 @@ class Roles(models.Model):
     def __str__(self):
         return self.nombre
 
-class Modulos_permisos(models.Model):
-    empleado = models.ForeignKey(User, on_delete=models.CASCADE , null=True , blank=True)
-    modulo = models.ForeignKey(Modulos, on_delete=models.CASCADE , null=True , blank=True)
+# class Modulos_permisos(models.Model):
+#     empleado = models.ForeignKey(User, on_delete=models.CASCADE , null=True , blank=True)
+#     modulo = models.ForeignKey(Modulos, on_delete=models.CASCADE , null=True , blank=True)
 
-    consultar = models.BooleanField(default=False)
-    crear = models.BooleanField(default=False)
-    editar = models.BooleanField(default=False)
-    eliminar = models.BooleanField(default=False)
-    aprobar = models.BooleanField(default=False)
-    anular = models.BooleanField(default=False)
-    exportar = models.BooleanField(default=False)
+#     consultar = models.BooleanField(default=False)
+#     crear = models.BooleanField(default=False)
+#     editar = models.BooleanField(default=False)
+#     eliminar = models.BooleanField(default=False)
+#     aprobar = models.BooleanField(default=False)
+#     anular = models.BooleanField(default=False)
+#     exportar = models.BooleanField(default=False)
+    
+#     class Meta:
+#         verbose_name = 'modulo_permios'
+#         verbose_name_plural = 'modulo_permisos'
+#         unique_together = ('empleado', 'modulo')
+
+class Modulos_permisos(models.Model):
+
+    empleado = models.ForeignKey(
+        User,
+        on_delete=models.CASCADE,
+        null=True,
+        blank=True
+    )
+
+    permisos = models.JSONField(default=dict, blank=True)
 
     class Meta:
-        unique_together = ('empleado', 'modulo')
+        verbose_name = 'Modulo_permios'
+        verbose_name_plural = 'Modulos_permisos'
+
+    def __str__(self):
+        return f'Permisos de {self.empleado}'
 
 
 
