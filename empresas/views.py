@@ -175,7 +175,6 @@ def asig_modulos_permisos(request):
         print('========== DATOS DEL FORMULARIO ==========')
         print(f'ID del empleado recibido: {empleado}')
         print(f'nombre empleado {usuario} ')
-        print(f'Tipo de dato: {type(empleado)}')
         
         permisos = {}
 
@@ -195,7 +194,7 @@ def asig_modulos_permisos(request):
             }
 
         Modulos_permisos.objects.update_or_create(
-            empleado=empleado,
+            empleado=usuario,
             defaults={'permisos': permisos}
         )
         print('========== PERMISOS RECIBIDOS ==========')

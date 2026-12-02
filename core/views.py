@@ -9,15 +9,21 @@ from usuarios.models import Modulos_permisos
 import json
 from django.http import JsonResponse
 
+
 def main_view(request):
 
-     if not request.user.is_authenticated:
+    usuario = User.objects.filter(username=request.user).get()
+    modulo_permiso = Modulos_permisos.objects.filter(empleado=usuario)
+
+    contexto = {'modulo_permiso':modulo_permiso} 
+     
+    if not request.user.is_authenticated:
         return redirect('usuarios:login')
-     return render(request, 'main.html')
+    return render(request, 'main.html',contexto)
 
 @login_required
 def aplicaciones_view(request):
-    permisos = Modulos_permisos.objects.all()
+
     return render(request,'aplicaciones_panel.html')
 
 
