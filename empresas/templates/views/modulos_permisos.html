@@ -58,29 +58,28 @@ Asignación de usuarios | Dodo ERP
 
                 <div class="col-12 col-md-6">
 
-                    <label class="form-label fw-semibold">
-                        Seleccionar trabajador
-                    </label>
 
-                    <select name="empleado" id="empleado" class="form-select" required>
 
-                        <option value="">Seleccione un trabajador</option>
+                    <div class="p-3">
 
-                        {% for trabajador in trabajadores_sin_permisos %}
+                        <label class="form-label fw-semibold">
+                            Seleccionar trabajador
+                        </label>
+                        <form method="POST">
+                            {% csrf_token %}
 
-                        <option value="{{ trabajador.id }}">
-                            {{ trabajador.nombre_empleado }}
-                        </option>
+                            <select name="empleado" class="form-select">
+                                {% for trabajador in trabajadores_sin_permisos %}
+                                <option value="{{ trabajador.usuario_id }}">
+                                    {{ trabajador.nombre_empleado }}
+                                </option>
+                                {% endfor %}
+                            </select>
 
-                        {% empty %}
+                    </div>
 
-                        <option value="" disabled>
-                            No hay trabajadores pendientes
-                        </option>
+                    <!-- Aquí mantienes tu tabla de módulos y permisos -->
 
-                        {% endfor %}
-
-                    </select>
 
                 </div>
 
@@ -108,106 +107,104 @@ Asignación de usuarios | Dodo ERP
         </div>
 
         <!-- TABLA DE PERMISOS -->
-        <form method="POST">
 
-            {% csrf_token %}
 
-            <div class="table-responsive">
+        <div class="table-responsive">
 
-                <table class="table dodo-table mb-0">
+            <table class="table dodo-table mb-0">
 
-                    <thead>
+                <thead>
 
-                        <tr>
-                            <th class="text-center">Estado</th>
-                            <th>Módulos</th>
-                            <th class="text-center">Consultar</th>
-                            <th class="text-center">Crear</th>
-                            <th class="text-center">Editar</th>
-                            <th class="text-center">Eliminar</th>
-                            <th class="text-center">Aprobar</th>
-                            <th class="text-center">Anular</th>
-                            <th class="text-center">Exportar</th>
-                        </tr>
+                    <tr>
+                        <th class="text-center">Estado</th>
+                        <th>Módulos</th>
+                        <th class="text-center">Consultar</th>
+                        <th class="text-center">Crear</th>
+                        <th class="text-center">Editar</th>
+                        <th class="text-center">Eliminar</th>
+                        <th class="text-center">Aprobar</th>
+                        <th class="text-center">Anular</th>
+                        <th class="text-center">Exportar</th>
+                    </tr>
 
-                    </thead>
+                </thead>
 
-                    <tbody>
+                <tbody>
 
-                        {% for modulo in modulos %}
+                    {% for modulo in modulos %}
 
-                        <tr>
+                    <tr>
 
-                            <td class="text-center">
-                                <input type="checkbox" name="modulo_{{ modulo.id }}" value="1">
-                            </td>
+                        <td class="text-center">
+                            <input type="checkbox" name="modulo_{{ modulo.id }}" value="1">
+                        </td>
 
-                            <td class="fw-semibold">
-                                {{ modulo.nombre }}
-                            </td>
+                        <td class="fw-semibold">
+                            {{ modulo.nombre }}
+                        </td>
 
-                            <td class="text-center">
-                                <input type="checkbox" name="consultar_{{ modulo.id }}">
-                            </td>
+                        <td class="text-center">
+                            <input type="checkbox" name="consultar_{{ modulo.id }}">
+                        </td>
 
-                            <td class="text-center">
-                                <input type="checkbox" name="crear_{{ modulo.id }}">
-                            </td>
+                        <td class="text-center">
+                            <input type="checkbox" name="crear_{{ modulo.id }}">
+                        </td>
 
-                            <td class="text-center">
-                                <input type="checkbox" name="editar_{{ modulo.id }}">
-                            </td>
+                        <td class="text-center">
+                            <input type="checkbox" name="editar_{{ modulo.id }}">
+                        </td>
 
-                            <td class="text-center">
-                                <input type="checkbox" name="eliminar_{{ modulo.id }}">
-                            </td>
+                        <td class="text-center">
+                            <input type="checkbox" name="eliminar_{{ modulo.id }}">
+                        </td>
 
-                            <td class="text-center">
-                                <input type="checkbox" name="aprobar_{{ modulo.id }}">
-                            </td>
+                        <td class="text-center">
+                            <input type="checkbox" name="aprobar_{{ modulo.id }}">
+                        </td>
 
-                            <td class="text-center">
-                                <input type="checkbox" name="anular_{{ modulo.id }}">
-                            </td>
+                        <td class="text-center">
+                            <input type="checkbox" name="anular_{{ modulo.id }}">
+                        </td>
 
-                            <td class="text-center">
-                                <input type="checkbox" name="exportar_{{ modulo.id }}">
-                            </td>
+                        <td class="text-center">
+                            <input type="checkbox" name="exportar_{{ modulo.id }}">
+                        </td>
 
-                        </tr>
+                    </tr>
 
-                        {% empty %}
+                    {% empty %}
 
-                        <tr>
-                            <td colspan="9" class="text-center py-5">
-                                No hay módulos registrados.
-                            </td>
-                        </tr>
+                    <tr>
+                        <td colspan="9" class="text-center py-5">
+                            No hay módulos registrados.
+                        </td>
+                    </tr>
 
-                        {% endfor %}
+                    {% endfor %}
 
-                    </tbody>
+                </tbody>
 
-                </table>
+            </table>
 
-            </div>
+        </div>
 
-            <!-- PIE DEL PANEL -->
-            <div class="px-3 py-3 d-flex justify-content-between align-items-center"
-                style="background-color: var(--erp-surface-subtle); border-top: 1px solid var(--erp-border);">
+        <!-- PIE DEL PANEL -->
+        <div class="px-3 py-3 d-flex justify-content-between align-items-center"
+            style="background-color: var(--erp-surface-subtle); border-top: 1px solid var(--erp-border);">
 
-                <span style="font-size: 0.75rem; color: var(--erp-text-muted);">
-                    Configuración de permisos del empleado.
-                </span>
+            <span style="font-size: 0.75rem; color: var(--erp-text-muted);">
+                Configuración de permisos del empleado.
+            </span>
 
-                <button type="submit" class="btn dodo-btn-primary">
+            <button type="submit" class="btn dodo-btn-primary">
 
-                    <i class="bi bi-save me-1"></i>
-                    Guardar permisos
+                <i class="bi bi-save me-1"></i>
+                Guardar permisos
 
-                </button>
+            </button>
 
-            </div>
+        </div>
 
         </form>
 

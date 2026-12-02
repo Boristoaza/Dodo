@@ -1,116 +1,97 @@
-<!-- <nav class="navbar navbar-dark shadow-sm" style="background-color: #660033;">
-    <div class="container-fluid px-4 py-1">
-
-        <a class="navbar-brand fw-bold d-flex align-items-center gap-2"
-           href="{% url 'core:aplicaiones' %}">
-
-   
-            <span class="tracking-wide">Dodo.</span>
-        </a>
-
-        <div class="d-flex align-items-center gap-2">
-
-            <a href="{% url 'core:aplicaiones' %}"
-               class="navbar-icon-btn text-white text-decoration-none p-2 rounded-2 d-flex align-items-center justify-content-center"
-               aria-label="Aplicaciones"
-               title="Aplicaciones">
-
-                <i class="bi bi-grid-3x3-gap fs-5 text-warning"></i>
-            </a>
-
-            {% if user.is_authenticated %}
-
-                <div class="vr bg-white opacity-25 mx-1" style="height: 24px;"></div>
-
-                {% if user.is_superuser %}
-
-                    <a href="{% url 'usuarios:perfil' %}"
-                       class="navbar-icon-btn text-white text-decoration-none p-2 rounded-2 d-flex align-items-center justify-content-center"
-                       aria-label="Superusuario"
-                       title="Mi perfil">
-
-                        <i class="bi bi-gem fs-5 text-warning"></i>
-                    </a>
-
-                {% else %}
-
-                    <a href="{% url 'usuarios:perfil' %}"
-                       class="navbar-icon-btn text-white text-decoration-none p-2 rounded-2 d-flex align-items-center justify-content-center"
-                       aria-label="Usuario"
-                       title="Mi perfil">
-
-                        <i class="bi bi-person-circle fs-5"></i>
-                    </a>
-
-                {% endif %}
-
-            {% endif %}
-
-        </div>
-
-    </div>
-</nav>
-
-<style>
-    .navbar-icon-btn {
-        transition: background-color 0.2s ease, transform 0.2s ease;
-    }
-
-    .navbar-icon-btn:hover {
-        background-color: rgba(255, 255, 255, 0.1);
-        transform: translateY(-1px);
-        color: #ff9800 !important;
-    }
-</style> -->
 
 <nav class="navbar navbar-dark dodo-shell-bar p-0">
     <div class="container-fluid px-3 h-100 d-flex align-items-center justify-content-between">
 
-        <!-- Logo -->
+        <!-- LOGO -->
         <a class="navbar-brand dodo-brand d-flex align-items-center gap-2 m-0 py-0 text-decoration-none"
            href="{% url 'core:aplicaiones' %}">
+
             <span class="dodo-brand-mark">Dodo.</span>
             <span class="dodo-brand-sub">ERP</span>
+
         </a>
 
-        <!-- Iconos y Contexto -->
+        <!-- ICONOS Y CONTEXTO -->
         <div class="d-flex align-items-center gap-1 h-100">
 
-            <!-- Aplicaciones (Launchpad / Módulos) -->
+            <!-- APLICACIONES -->
             <a href="{% url 'core:aplicaiones' %}"
                class="dodo-shell-btn d-flex align-items-center justify-content-center text-decoration-none"
                aria-label="Aplicaciones"
                title="Aplicaciones">
+
                 <i class="bi bi-grid-3x3-gap"></i>
+
             </a>
 
             {% if user.is_authenticated %}
 
                 <div class="dodo-shell-divider mx-1"></div>
 
+                <!-- SUPERUSUARIO -->
                 {% if user.is_superuser %}
 
-                    <!-- Perfil del superusuario -->
-                    <a href="{% url 'usuarios:perfil' %}"
-                       class="dodo-shell-btn dodo-shell-user d-flex align-items-center gap-2 text-decoration-none"
-                       aria-label="Superusuario"
-                       title="Mi perfil (Superusuario)">
+                    <div class="d-flex align-items-center gap-2 px-2">
+
                         <i class="bi bi-shield-check dodo-accent-icon"></i>
-                        <span class="d-none d-md-inline dodo-user-label">{{ user.get_username }}</span>
-                    </a>
 
-                {% else %}
+                        <span class="dodo-user-label">
+                            Soyuz
+                        </span>
 
-                    <!-- Perfil del usuario normal -->
-                    <a href="{% url 'usuarios:perfil' %}"
-                       class="dodo-shell-btn dodo-shell-user d-flex align-items-center gap-2 text-decoration-none"
-                       aria-label="Usuario"
-                       title="Mi perfil">
-                        <i class="bi bi-person-circle"></i>
-                        <span class="d-none d-md-inline dodo-user-label">{{ user.get_username }}</span>
-                    </a>
+                    </div>
+
+                <!-- ADMINISTRADOR DE EMPRESA -->
+                {% elif user.empresa %}
+
+                    <div class="d-flex align-items-center gap-2 px-2">
+
+                        <i class="bi bi-building dodo-accent-icon"></i>
+
+                        <span class="d-none d-md-inline dodo-user-label">
+                            {{ user.empresa.nombre_empresa }}
+                        </span>
+
+                    </div>
+
+                <!-- EMPLEADO -->
+                {% elif user.empleado %}
+
+                    <div class="d-flex align-items-center gap-2 px-2">
+
+                        <i class="bi bi-building dodo-accent-icon"></i>
+
+                        <span class="d-none d-md-inline dodo-user-label">
+                            {{ user.empleado.empresa.nombre_empresa }}
+                        </span>
+
+                        <div class="dodo-shell-divider mx-1"></div>
+
+                        <i class="bi bi-shop"></i>
+
+                        <span class="d-none d-md-inline dodo-user-label">
+                            {{ user.empleado.sucursal.nombre_sucursal }}
+                        </span>
+
+                    </div>
 
                 {% endif %}
+
+                <div class="dodo-shell-divider mx-1"></div>
+
+                <!-- PERFIL DEL USUARIO -->
+                <a href="{% url 'usuarios:perfil' %}"
+                   class="dodo-shell-btn dodo-shell-user d-flex align-items-center gap-2 text-decoration-none"
+                   aria-label="Mi perfil"
+                   title="Mi perfil">
+
+                    <i class="bi bi-person-circle"></i>
+
+                    <span class="dodo-user-label">
+                        {{ user.get_full_name|default:user.get_username }}
+                    </span>
+
+                </a>
 
             {% endif %}
 
@@ -119,7 +100,9 @@
     </div>
 </nav>
 
+
 <style>
+
     :root {
         --erp-shell-bg: #1D2D3E;
         --erp-shell-border: #2B3F54;
@@ -202,4 +185,5 @@
     .dodo-accent-icon {
         color: var(--erp-primary-soft);
     }
+
 </style>

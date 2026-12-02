@@ -293,7 +293,10 @@ Mi Empresa | Dodo
                         Sucursales
                     </div>
                     <div class="dodo-stat-value">
-                        {{ total_sucursales|default:"1" }}
+                        
+                        
+                         {{ sucursal }}
+                            
                     </div>
                     <div class="dodo-stat-sub">Establecimientos activos</div>
                 </div>
@@ -303,7 +306,7 @@ Mi Empresa | Dodo
                 <div class="dodo-stat-cell">
                     <div class="dodo-stat-label">
                         <i class="bi bi-people"></i>
-                        Usuarios
+                        Trabajadores
                     </div>
                     <div class="dodo-stat-value">
                         {{ total_usuarios|default:"1" }}

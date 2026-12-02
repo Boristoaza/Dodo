@@ -6,6 +6,8 @@ from django.contrib import messages
 from django.contrib.auth import logout
 # from usuarios.models import Cargos_laborales , Roles , Usuarios_roles
 from usuarios.models import Modulos_permisos
+import json
+from django.http import JsonResponse
 
 def main_view(request):
 
@@ -16,12 +18,7 @@ def main_view(request):
 @login_required
 def aplicaciones_view(request):
     permisos = Modulos_permisos.objects.all()
-    print(permisos)
     return render(request,'aplicaciones_panel.html')
-
-# @login_required
-# def superadmin_view(request):
-#     return render(request, 'superadmin.html')
 
 
 @login_required

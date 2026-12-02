@@ -1,0 +1,253 @@
+
+{% extends 'master.html' %}
+
+{% block title %}
+Dashboard | Dodo ERP
+{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid px-4 py-4">
+
+    <!-- ENCABEZADO -->
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+        <div>
+            <h3 class="fw-bold mb-1">Panel de resumen</h3>
+            <p class="text-secondary mb-0">
+                Bienvenido al panel de administración de tu empresa.
+            </p>
+        </div>
+
+        <div>
+            <select class="form-select" id="filtroSucursal">
+                <option value="todas">Todas las sucursales</option>
+                <option value="matriz">Sucursal matriz</option>
+                <option value="norte">Sucursal norte</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- TARJETAS DE RESUMEN -->
+    <div class="row g-3 mb-4">
+
+        <div class="col-xl-3 col-md-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <p class="text-secondary mb-1">Ventas del mes</p>
+                            <h3 class="fw-bold">$8,500.00</h3>
+                            <small class="text-success">
+                                <i class="bi bi-arrow-up"></i> 12.5%
+                            </small>
+                        </div>
+                        <div class="fs-2 text-primary">
+                            <i class="bi bi-cash-stack"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <p class="text-secondary mb-1">Productos registrados</p>
+                            <h3 class="fw-bold">2,450</h3>
+                            <small class="text-secondary">Todas las sucursales</small>
+                        </div>
+                        <div class="fs-2 text-success">
+                            <i class="bi bi-box-seam"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <p class="text-secondary mb-1">Empleados activos</p>
+                            <h3 class="fw-bold">18</h3>
+                            <small class="text-secondary">Personal de la empresa</small>
+                        </div>
+                        <div class="fs-2 text-info">
+                            <i class="bi bi-people"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <p class="text-secondary mb-1">Sucursales</p>
+                            <h3 class="fw-bold">2</h3>
+                            <small class="text-success">Activas</small>
+                        </div>
+                        <div class="fs-2 text-warning">
+                            <i class="bi bi-shop"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- GRAFICOS -->
+    <div class="row g-3 mb-4">
+
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <h5 class="fw-bold mb-3">Evolución de ventas</h5>
+                    <canvas id="graficoVentas" height="120"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <h5 class="fw-bold mb-3">Ventas por sucursal</h5>
+                    <canvas id="graficoSucursales"></canvas>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- COMPARACION DE SUCURSALES -->
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-body">
+
+            <h5 class="fw-bold mb-3">Resumen por sucursal</h5>
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+
+                    <thead class="table-light">
+                        <tr>
+                            <th>Sucursal</th>
+                            <th>Ventas del mes</th>
+                            <th>Empleados</th>
+                            <th>Productos</th>
+                            <th>Stock bajo</th>
+                            <th>Estado</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>
+                                <i class="bi bi-shop text-primary me-2"></i>
+                                Sucursal matriz
+                            </td>
+                            <td class="fw-semibold">$5,000.00</td>
+                            <td>10</td>
+                            <td>1,500</td>
+                            <td>
+                                <span class="badge bg-warning text-dark">8</span>
+                            </td>
+                            <td>
+                                <span class="badge bg-success">Activa</span>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                <i class="bi bi-shop text-primary me-2"></i>
+                                Sucursal norte
+                            </td>
+                            <td class="fw-semibold">$3,500.00</td>
+                            <td>8</td>
+                            <td>950</td>
+                            <td>
+                                <span class="badge bg-warning text-dark">5</span>
+                            </td>
+                            <td>
+                                <span class="badge bg-success">Activa</span>
+                            </td>
+                        </tr>
+                    </tbody>
+
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ALERTAS -->
+    <div class="row g-3">
+
+        <div class="col-lg-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <h5 class="fw-bold mb-3">
+                        <i class="bi bi-exclamation-triangle text-warning me-2"></i>
+                        Alertas de inventario
+                    </h5>
+
+                    <div class="d-flex justify-content-between border-bottom py-2">
+                        <span>Productos con stock bajo</span>
+                        <strong class="text-warning">13</strong>
+                    </div>
+
+                    <div class="d-flex justify-content-between border-bottom py-2">
+                        <span>Productos agotados</span>
+                        <strong class="text-danger">4</strong>
+                    </div>
+
+                    <div class="d-flex justify-content-between py-2">
+                        <span>Productos próximos a caducar</span>
+                        <strong class="text-warning">7</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <h5 class="fw-bold mb-3">
+                        <i class="bi bi-clock-history text-primary me-2"></i>
+                        Actividad reciente
+                    </h5>
+
+                    <div class="border-bottom py-2">
+                        <strong>Venta registrada</strong>
+                        <p class="text-secondary small mb-0">
+                            Sucursal matriz · Hace 10 minutos
+                        </p>
+                    </div>
+
+                    <div class="border-bottom py-2">
+                        <strong>Compra registrada</strong>
+                        <p class="text-secondary small mb-0">
+                            Sucursal norte · Hace 30 minutos
+                        </p>
+                    </div>
+
+                    <div class="py-2">
+                        <strong>Nuevo empleado registrado</strong>
+                        <p class="text-secondary small mb-0">
+                            Sucursal matriz · Hace 1 hora
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -77,26 +77,10 @@ class Roles(models.Model):
     def __str__(self):
         return self.nombre
 
-# class Modulos_permisos(models.Model):
-#     empleado = models.ForeignKey(User, on_delete=models.CASCADE , null=True , blank=True)
-#     modulo = models.ForeignKey(Modulos, on_delete=models.CASCADE , null=True , blank=True)
-
-#     consultar = models.BooleanField(default=False)
-#     crear = models.BooleanField(default=False)
-#     editar = models.BooleanField(default=False)
-#     eliminar = models.BooleanField(default=False)
-#     aprobar = models.BooleanField(default=False)
-#     anular = models.BooleanField(default=False)
-#     exportar = models.BooleanField(default=False)
-    
-#     class Meta:
-#         verbose_name = 'modulo_permios'
-#         verbose_name_plural = 'modulo_permisos'
-#         unique_together = ('empleado', 'modulo')
 
 class Modulos_permisos(models.Model):
 
-    empleado = models.ForeignKey(
+    empleado = models.OneToOneField(
         User,
         on_delete=models.CASCADE,
         null=True,

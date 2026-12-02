@@ -6,28 +6,47 @@ from django.contrib import messages
 
 from .models import Empresas, Sucursales, Empleados
 from usuarios.models import Roles , Modulos  , Modulos_permisos
+from django.shortcuts import render, get_object_or_404
 
 
 
 
 @login_required
 def empresa_view(request):
+    empresa = Empresas.objects.filter(usuario_id=request.user).get()
+    sucursales = Sucursales.objects.filter(empresa=empresa).count()
     permisos = Modulos_permisos.objects.values()
-    print(permisos)
+    contexto =  {'sucursal':sucursales}
 
-    for i in permisos:
-        print(i)
-    return render(request, 'views/empresa.html')
+    return render(request, 'views/empresa.html' , contexto)
 
 
 @login_required
 def sucursal_view(request):
-    sucursales = Sucursales.objects.all()
-    empresa = Empresas.objects.filter(usuario_id=request.user)
 
-    contexto = {'sucursales':sucursales , 'empresas':empresa}
-    return render(request, 'views/sucursal.html' , contexto)
+    empresa = Empresas.objects.get(usuario=request.user)
+    sucursales = Sucursales.objects.filter(empresa=empresa).count()
+    contexto =  {'sucursal':sucursales ,'empresa':empresa}
 
+
+    if request.method == 'POST':
+
+        nombre_sucursal = request.POST.get('nombre_sucursal')
+        telefono = request.POST.get('telefono')
+        ciudad = request.POST.get('ciudad')
+        direccion = request.POST.get('direccion')
+
+        Sucursales.objects.create(
+            empresa=empresa,
+            nombre_sucursal=nombre_sucursal,
+            telefono=telefono,
+            ciudad=ciudad,
+            direccion=direccion
+        )
+
+        print('Sucursal guardada correctamente')
+
+    return render(request, 'views/sucursal.html',contexto)
 
 @login_required
 def crear_sucursal_view(request):
@@ -58,7 +77,11 @@ def crear_sucursal_view(request):
 
 @login_required
 def listar_empleados(request):
-    empleado = Empleados.objects.all()
+
+    empresa = Empresas.objects.filter(usuario_id=request.user).get()
+    empleado = Empleados.objects.filter(empresa=empresa)
+    
+
     contexto = {'empleados':empleado}
     return render(request, 'views/listar_empleados.html',contexto)
 
@@ -67,7 +90,6 @@ def listar_empleados(request):
 def registrar_empleados(request):
 
     empresa = Empresas.objects.filter(usuario_id=request.user)
-
 
     contexto = {'empresas': empresa }
 
@@ -116,35 +138,74 @@ def registrar_empleados(request):
     return render(request, 'forms/registrar_empleados.html', contexto)
 
 
+
 def asig_modulos_permisos(request):
+
+    # busca la empresa por el usuario 
+    empresa = Empresas.objects.get(usuario=request.user)
+
+    trabajadores_sin_permisos = Empleados.objects.filter(
+            empresa=empresa
+        ).select_related('usuario').values(
+            'id',
+            'nombre_empleado',
+            'usuario_id'
+        )
+
+    trabajadores = Empleados.objects.filter(
+        empresa=empresa
+    ).select_related('usuario')
+
+    for trabajador in trabajadores:
+        usuario = trabajador.usuario.id
+        permisos = Modulos_permisos.objects.filter(empleado=usuario)
+        print(permisos)
+
+    trabajadores = Modulos_permisos.objects.all()
+
+
     modulos = Modulos.objects.filter(estado=True)
 
     if request.method == 'POST':
 
+        empleado = request.POST.get('empleado')
+
+        usuario = User.objects.filter(id=int(empleado)).get()
+
+        print('========== DATOS DEL FORMULARIO ==========')
+        print(f'ID del empleado recibido: {empleado}')
+        print(f'nombre empleado {usuario} ')
+        print(f'Tipo de dato: {type(empleado)}')
+        
         permisos = {}
 
         for modulo in modulos:
 
             modulo_activo = request.POST.get(f'modulo_{modulo.id}')
 
-            if modulo_activo:
+            permisos[modulo.nombre] = {
+                'activo': bool(modulo_activo),
+                'consultar': request.POST.get(f'consultar_{modulo.id}') == 'on',
+                'crear': request.POST.get(f'crear_{modulo.id}') == 'on',
+                'editar': request.POST.get(f'editar_{modulo.id}') == 'on',
+                'eliminar': request.POST.get(f'eliminar_{modulo.id}') == 'on',
+                'aprobar': request.POST.get(f'aprobar_{modulo.id}') == 'on',
+                'anular': request.POST.get(f'anular_{modulo.id}') == 'on',
+                'exportar': request.POST.get(f'exportar_{modulo.id}') == 'on'
+            }
 
-                permisos[modulo.nombre] = {
-                    'consultar': request.POST.get(f'consultar_{modulo.id}') == 'on',
-                    'crear': request.POST.get(f'crear_{modulo.id}') == 'on',
-                    'editar': request.POST.get(f'editar_{modulo.id}') == 'on',
-                    'eliminar': request.POST.get(f'eliminar_{modulo.id}') == 'on',
-                    'aprobar': request.POST.get(f'aprobar_{modulo.id}') == 'on',
-                    'anular': request.POST.get(f'anular_{modulo.id}') == 'on',
-                    'exportar': request.POST.get(f'exportar_{modulo.id}') == 'on'
-                }
-
-        Modulos_permisos.objects.create(
-            permisos=permisos
+        Modulos_permisos.objects.update_or_create(
+            empleado=empleado,
+            defaults={'permisos': permisos}
         )
+        print('========== PERMISOS RECIBIDOS ==========')
+        print(permisos)
+
 
     contexto = {
-        'modulos': modulos
+        'modulos': modulos,
+        'trabajadores_sin_permisos':trabajadores_sin_permisos
     }
 
     return render(request, 'views/modulos_permisos.html', contexto)
+
