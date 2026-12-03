@@ -21,10 +21,10 @@ def main_view(request):
         return redirect('usuarios:login')
     return render(request, 'main.html',contexto)
 
-@login_required
-def aplicaciones_view(request):
+# @login_required
+# def aplicaciones_view(request):
 
-    return render(request,'aplicaciones_panel.html')
+#     return render(request,'aplicaciones_panel.html')
 
 
 @login_required

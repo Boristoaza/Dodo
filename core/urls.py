@@ -5,5 +5,5 @@ app_name = 'core'
 
 urlpatterns = [
     path('', views.main_view, name='main'),
-    path('', views.aplicaciones_view, name='aplicaiones'),
+    # path('', views.aplicaciones_view, name='aplicaiones'),
 ]

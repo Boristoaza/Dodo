@@ -2,163 +2,170 @@
 
 {# Sidebar principal de Dodo ERP inspirado en SAP Fiori #}
 <style>
-    :root {
-        --dodo-aside-width: 240px;
-        --dodo-aside-collapsed: 68px;
-        --dodo-aside-bg: #FFFFFF;
-        --dodo-aside-border: #D9DEE3;
-        --dodo-aside-text: #374151;
-        --dodo-aside-muted: #6B7280;
-        --dodo-aside-primary: #0A6ED1;
-        --dodo-aside-hover: #EFF2F5;
-        --dodo-aside-active-bg: rgba(10, 110, 209, .08);
+:root {
+    --dodo-aside-width: 240px;
+    --dodo-aside-collapsed: 68px;
+    --dodo-aside-bg: #FFFFFF;
+    --dodo-aside-border: #D9DEE3;
+    --dodo-aside-text: #374151;
+    --dodo-aside-muted: #6B7280;
+    --dodo-aside-primary: #0A6ED1;
+    --dodo-aside-hover: #EFF2F5;
+    --dodo-aside-active-bg: rgba(10, 110, 209, .08);
+}
+
+/* ASIDE */
+.dodo-aside {
+    position: relative;
+    flex: 0 0 var(--dodo-aside-width);
+    width: var(--dodo-aside-width);
+    align-self: stretch;
+    background: var(--dodo-aside-bg);
+    border-right: 1px solid var(--dodo-aside-border);
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+    overflow-y: auto;
+    transition: flex-basis .2s ease, width .2s ease;
+}
+
+.dodo-aside-header {
+    min-height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 0 12px;
+    border-bottom: 1px solid var(--dodo-aside-border);
+    flex-shrink: 0;
+}
+
+.dodo-aside-toggle,
+.dodo-aside-link {
+    border: 0;
+    background: transparent;
+    color: var(--dodo-aside-text);
+}
+
+.dodo-aside-toggle {
+    width: 36px;
+    height: 36px;
+    border-radius: 4px;
+}
+
+.dodo-aside-toggle:hover,
+.dodo-aside-link:hover {
+    background: var(--dodo-aside-hover);
+}
+
+.dodo-aside-nav {
+    padding: 10px 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.dodo-aside-link {
+    min-height: 44px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 0 12px;
+    border-radius: 4px;
+    text-decoration: none;
+    white-space: nowrap;
+    font-size: .875rem;
+    font-weight: 500;
+}
+
+.dodo-aside-link i {
+    width: 20px;
+    min-width: 20px;
+    text-align: center;
+    font-size: 1.1rem;
+}
+
+.dodo-aside-link.active {
+    color: var(--dodo-aside-primary);
+    background: var(--dodo-aside-active-bg);
+    box-shadow: inset 3px 0 0 var(--dodo-aside-primary);
+}
+
+.dodo-aside-label {
+    overflow: hidden;
+    opacity: 1;
+    transition: opacity .15s ease;
+}
+
+/* CONTRAÍDO */
+body.dodo-aside-collapsed .dodo-aside {
+    flex-basis: var(--dodo-aside-collapsed);
+    width: var(--dodo-aside-collapsed);
+}
+
+body.dodo-aside-collapsed .dodo-aside-header {
+    justify-content: center;
+    padding: 0;
+}
+
+body.dodo-aside-collapsed .dodo-aside-nav {
+    padding-right: 8px;
+    padding-left: 8px;
+}
+
+body.dodo-aside-collapsed .dodo-aside-link {
+    justify-content: center;
+    padding: 0;
+}
+
+body.dodo-aside-collapsed .dodo-aside-label {
+    display: none;
+}
+
+/* MÓVILES */
+@media (max-width: 767.98px) {
+
+    .dodo-layout {
+        position: relative;
     }
 
     .dodo-aside {
-        position: fixed;
-        top: 56px;
-        left: 0;
+        position: absolute;
+        top: 0;
         bottom: 0;
+        left: 0;
         z-index: 1030;
         width: var(--dodo-aside-width);
-        background: var(--dodo-aside-bg);
-        border-right: 1px solid var(--dodo-aside-border);
-        display: flex;
-        flex-direction: column;
-        overflow-x: hidden;
-        overflow-y: auto;
-        transition: width .2s ease, transform .2s ease;
+        flex: none;
+        height: 100%;
+        transform: translateX(-100%);
+        box-shadow: 0 4px 16px rgba(0, 0, 0, .12);
+        transition: transform .2s ease;
     }
 
-    .dodo-aside-header {
-        min-height: 52px;
-        display: flex;
-        align-items: center;
-        justify-content: flex-end;
-        padding: 0 12px;
-        border-bottom: 1px solid var(--dodo-aside-border);
+    body.dodo-aside-mobile-open .dodo-aside {
+        transform: translateX(0);
     }
 
-    .dodo-aside-toggle,
-    .dodo-aside-link {
-        border: 0;
-        background: transparent;
-        color: var(--dodo-aside-text);
-    }
-
-    .dodo-aside-toggle {
-        width: 36px;
-        height: 36px;
-        border-radius: 4px;
-    }
-
-    .dodo-aside-toggle:hover,
-    .dodo-aside-link:hover {
-        background: var(--dodo-aside-hover);
-    }
-
-    .dodo-aside-nav {
-        padding: 10px 8px;
-        display: flex;
-        flex-direction: column;
-        gap: 4px;
-    }
-
-    .dodo-aside-link {
-        min-height: 44px;
-        width: 100%;
-        display: flex;
-        align-items: center;
-        gap: 14px;
-        padding: 0 12px;
-        border-radius: 4px;
-        text-decoration: none;
-        white-space: nowrap;
-        font-size: .875rem;
-        font-weight: 500;
-    }
-
-    .dodo-aside-link i {
-        width: 20px;
-        min-width: 20px;
-        text-align: center;
-        font-size: 1.1rem;
-    }
-
-    .dodo-aside-link.active {
-        color: var(--dodo-aside-primary);
-        background: var(--dodo-aside-active-bg);
-        box-shadow: inset 3px 0 0 var(--dodo-aside-primary);
-    }
-
-    .dodo-aside-label {
-        overflow: hidden;
-        opacity: 1;
-        transition: opacity .15s ease;
-    }
-
-    /* Estado contraído: conserva únicamente los iconos en columna */
     body.dodo-aside-collapsed .dodo-aside {
-        width: var(--dodo-aside-collapsed);
-    }
-
-    body.dodo-aside-collapsed .dodo-aside-header {
-        justify-content: center;
-        padding: 0;
-    }
-
-    body.dodo-aside-collapsed .dodo-aside-nav {
-        padding-right: 8px;
-        padding-left: 8px;
-    }
-
-    body.dodo-aside-collapsed .dodo-aside-link {
-        justify-content: center;
-        padding: 0;
+        width: var(--dodo-aside-width);
+        flex: none;
     }
 
     body.dodo-aside-collapsed .dodo-aside-label {
-        display: none;
+        display: inline;
+    }
+
+    body.dodo-aside-collapsed .dodo-aside-link {
+        justify-content: flex-start;
+        padding: 0 12px;
     }
 
     .dodo-main-content {
-        margin-left: var(--dodo-aside-width);
-        transition: margin-left .2s ease;
+        width: 100%;
+        margin-left: 0;
     }
-
-    body.dodo-aside-collapsed .dodo-main-content {
-        margin-left: var(--dodo-aside-collapsed);
-    }
-
-    @media (max-width: 767.98px) {
-        .dodo-aside {
-            top: 56px;
-            transform: translateX(-100%);
-            box-shadow: 0 4px 16px rgba(0, 0, 0, .12);
-        }
-
-        body.dodo-aside-mobile-open .dodo-aside {
-            transform: translateX(0);
-        }
-
-        .dodo-main-content,
-        body.dodo-aside-collapsed .dodo-main-content {
-            margin-left: 0;
-        }
-
-        body.dodo-aside-collapsed .dodo-aside {
-            width: var(--dodo-aside-width);
-        }
-
-        body.dodo-aside-collapsed .dodo-aside-label {
-            display: inline;
-        }
-
-        body.dodo-aside-collapsed .dodo-aside-link {
-            justify-content: flex-start;
-            padding: 0 12px;
-        }
-    }
+}
 </style>
 
 <aside class="dodo-aside" id="dodoAside" aria-label="Navegación principal">

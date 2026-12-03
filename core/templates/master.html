@@ -442,20 +442,60 @@ body {
     border-left: 3px solid var(--erp-shell-bg);
     border-radius: var(--erp-radius);
 }
+/* ESTRUCTURA GENERAL */
+html,
+body {
+    min-height: 100%;
+    margin: 0;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* CONTENEDOR DEL ASIDE Y CONTENIDO */
+.dodo-layout {
+    display: flex;
+    flex: 1 0 auto;
+    min-height: 0;
+    align-items: stretch;
+}
+
+/* CONTENIDO */
+.dodo-main-content {
+    flex: 1;
+    min-width: 0;
+    margin-left: 0;
+    transition: none;
+}
+
+/* FOOTER */
+.dodo-footer {
+    flex-shrink: 0;
+    width: 100%;
+}
 </style>
 
-<body class="min-vh-100 d-flex flex-column">
+<body>
 
     {% if user.is_authenticated %}
         {% include 'components/navbar.html' %}
     {% endif %}
 
-    <main class="flex-grow-1">
+    <div class="dodo-layout">
 
-        {% block content %}
-        {% endblock %}
+        {% if user.is_authenticated %}
+            {% include 'components/asidebar.html' %}
+        {% endif %}
 
-    </main>
+        <main class="dodo-main-content">
+            {% block content %}
+            {% endblock %}
+        </main>
+
+    </div>
 
     {% include 'components/footer.html' %}
 
