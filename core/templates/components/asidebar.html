@@ -167,7 +167,6 @@ body.dodo-aside-collapsed .dodo-aside-label {
     }
 }
 </style>
-
 <aside class="dodo-aside" id="dodoAside" aria-label="Navegación principal">
     <div class="dodo-aside-header">
         <button type="button"
@@ -180,61 +179,85 @@ body.dodo-aside-collapsed .dodo-aside-label {
     </div>
 
     <nav class="dodo-aside-nav">
-        <a href=""
+        <!-- <a href=""
            class="dodo-aside-link {% if request.resolver_match.url_name == 'aplicaciones' %}active{% endif %}"
            title="Aplicaciones">
             <i class="bi bi-grid"></i>
             <span class="dodo-aside-label">Aplicaciones</span>
-        </a>
+        </a> -->
 
+
+        {% if 'productos' in modulos_activos  %}
+          
         <a href="{% url 'productos:productos' %}"
            class="dodo-aside-link {% if request.resolver_match.namespace == 'productos' %}active{% endif %}"
            title="Productos">
             <i class="bi bi-box-seam"></i>
             <span class="dodo-aside-label">Productos</span>
         </a>
+    
+        {% endif %}
 
+        {% if  'inventario' in modulos_activos %}
+          
         <a href="{% url 'inventario:inventario' %}"
            class="dodo-aside-link {% if request.resolver_match.namespace == 'inventario' %}active{% endif %}"
            title="Inventario">
             <i class="bi bi-boxes"></i>
             <span class="dodo-aside-label">Inventario</span>
         </a>
+        {% endif %}
+        
+        {% if 'proveedores' in modulos_activos %}
+          
+            <a href="{% url 'proveedores:proveedores' %}"
+            class="dodo-aside-link {% if request.resolver_match.namespace == 'proveedores' %}active{% endif %}"
+            title="Proveedores">
+                <i class="bi bi-truck"></i>
+                <span class="dodo-aside-label">Proveedores</span>
+            </a>
+        {% endif %}
 
-        <a href="{% url 'proveedores:proveedores' %}"
-           class="dodo-aside-link {% if request.resolver_match.namespace == 'proveedores' %}active{% endif %}"
-           title="Proveedores">
-            <i class="bi bi-truck"></i>
-            <span class="dodo-aside-label">Proveedores</span>
-        </a>
 
+        {% if 'compras' in modulos_activos %}
+          
         <a href="{% url 'compras:compras' %}"
            class="dodo-aside-link {% if request.resolver_match.namespace == 'compras' %}active{% endif %}"
            title="Compras">
             <i class="bi bi-cart-plus"></i>
             <span class="dodo-aside-label">Compras</span>
         </a>
+        {% endif %}
 
+        {% if 'ventas' in modulos_activos %}
+          
         <a href="{% url 'ventas:punto_venta' %}"
            class="dodo-aside-link {% if request.resolver_match.namespace == 'ventas' %}active{% endif %}"
            title="Ventas">
             <i class="bi bi-cart-check"></i>
             <span class="dodo-aside-label">Ventas</span>
         </a>
-
+        {% endif %}
+        
+        {% if 'facturacion' in modulos_activos %}
+          
         <a href="{% url 'facturacion:facturacion' %}"
            class="dodo-aside-link {% if request.resolver_match.namespace == 'facturacion' %}active{% endif %}"
            title="Facturación">
             <i class="bi bi-receipt"></i>
             <span class="dodo-aside-label">Facturación</span>
         </a>
-
+        {% endif %}
+         
+        {% if 'empresa' in modulos_activos %}
+          
         <a href="{% url 'empresas:empresa' %}"
            class="dodo-aside-link {% if request.resolver_match.namespace == 'empresas' %}active{% endif %}"
            title="Mi Empresa">
             <i class="bi bi-building"></i>
             <span class="dodo-aside-label">Mi Empresa</span>
         </a>
+        {% endif %}
 
         {% if request.user.is_superuser %}
         <a href="{% url 'administracion:administracion' %}"

@@ -13,18 +13,34 @@ from django.http import JsonResponse
 def main_view(request):
 
     usuario = User.objects.filter(username=request.user).get()
-    modulo_permiso = Modulos_permisos.objects.filter(empleado=usuario)
+    modulo_permiso = Modulos_permisos.objects.filter(empleado=usuario).get()
 
-    contexto = {'modulo_permiso':modulo_permiso} 
+    x = modulo_permiso.permisos
+
+
+    modulos_activos = []
+    if x['inventario'] and x['inventario']['activo'] == True:
+        modulos_activos.append('inventario')
+    if x['productos'] and x['productos']['activo'] == True:
+        modulos_activos.append('productos')
+    if x['proveedores'] and x['proveedores']['activo'] == True:
+        modulos_activos.append('proveedores')
+    if x['compras'] and x['compras']['activo'] == True:
+        modulos_activos.append('productos')
+    if x['ventas'] and x['ventas']['activo'] == True:
+        modulos_activos.append('ventas')
+    if x['facturacion'] and x['facturacion']['activo'] == True:
+        modulos_activos.append('ventas')
+    if x['empresa'] and x['empresa']['activo'] == True:
+        modulos_activos.append('ventas')
+
+  
+    contexto = {'modulo_permiso':modulo_permiso , 'modulos_activos':modulos_activos} 
      
     if not request.user.is_authenticated:
         return redirect('usuarios:login')
     return render(request, 'main.html',contexto)
 
-# @login_required
-# def aplicaciones_view(request):
-
-#     return render(request,'aplicaciones_panel.html')
 
 
 @login_required
