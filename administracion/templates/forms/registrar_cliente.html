@@ -67,10 +67,9 @@ Registro de clientes | Dodo ERP
                     <div class="col-md-6">
                         <label class="form-label">Rol del usuario</label>
                         <select name="rol" class="form-select">
-                            <option value="">Seleccione un rol</option>
-                            <option value="SUP">Superusuario</option>
-                            <option value="ADM">Administrador de empresa</option>
-                            <option value="EMP">Empleado</option>
+                            {% for rol  in roles %}
+                            <option value="">{{rol}}</option>
+                            {% endfor %}
                         </select>
                     </div>
 

@@ -10,37 +10,83 @@ import json
 from django.http import JsonResponse
 
 
-def main_view(request):
+# def main_view(request):
 
-    usuario = User.objects.filter(username=request.user).get()
-    modulo_permiso = Modulos_permisos.objects.filter(empleado=usuario).get()
+#     usuario = User.objects.filter(username=request.user).get()
+#     modulo_permiso = Modulos_permisos.objects.filter(empleado=usuario).get()
+
+#     x = modulo_permiso.permisos
+
+#     modulos_activos = []
+    
+#     if x['inventario'] and x['inventario']['activo'] == True:
+#         modulos_activos.append('inventario')
+#     if x['productos'] and x['productos']['activo'] == True:
+#         modulos_activos.append('productos')
+#     if x['proveedores'] and x['proveedores']['activo'] == True:
+#         modulos_activos.append('proveedores')
+#     if x['compras'] and x['compras']['activo'] == True:
+#         modulos_activos.append('productos')
+#     if x['ventas'] and x['ventas']['activo'] == True:
+#         modulos_activos.append('ventas')
+#     if x['facturacion'] and x['facturacion']['activo'] == True:
+#         modulos_activos.append('ventas')
+#     if x['empresa'] and x['empresa']['activo'] == True:
+#         modulos_activos.append('ventas')
+
+  
+#     contexto = {'modulo_permiso':modulo_permiso , 'modulos_activos':modulos_activos} 
+     
+#     if not request.user.is_authenticated:
+#         return redirect('usuarios:login')
+#     return render(request, 'main.html',contexto)
+
+def main_view(request):
+    if not request.user.is_authenticated:
+        return redirect('usuarios:login')
+
+    usuario = request.user
+
+    modulo_permiso = Modulos_permisos.objects.filter(empleado=usuario).first()
+
+    if not modulo_permiso:
+        contexto = {
+            'modulo_permiso': None,
+            'modulos_activos': []
+        }
+        return render(request, 'main.html', contexto)
 
     x = modulo_permiso.permisos
 
-
     modulos_activos = []
-    if x['inventario'] and x['inventario']['activo'] == True:
+
+    if x.get('inventario', {}).get('activo') == True:
         modulos_activos.append('inventario')
-    if x['productos'] and x['productos']['activo'] == True:
+
+    if x.get('productos', {}).get('activo') == True:
         modulos_activos.append('productos')
-    if x['proveedores'] and x['proveedores']['activo'] == True:
+
+    if x.get('proveedores', {}).get('activo') == True:
         modulos_activos.append('proveedores')
-    if x['compras'] and x['compras']['activo'] == True:
-        modulos_activos.append('productos')
-    if x['ventas'] and x['ventas']['activo'] == True:
-        modulos_activos.append('ventas')
-    if x['facturacion'] and x['facturacion']['activo'] == True:
-        modulos_activos.append('ventas')
-    if x['empresa'] and x['empresa']['activo'] == True:
+
+    if x.get('compras', {}).get('activo') == True:
+        modulos_activos.append('compras')
+
+    if x.get('ventas', {}).get('activo') == True:
         modulos_activos.append('ventas')
 
-  
-    contexto = {'modulo_permiso':modulo_permiso , 'modulos_activos':modulos_activos} 
-     
-    if not request.user.is_authenticated:
-        return redirect('usuarios:login')
-    return render(request, 'main.html',contexto)
+    if x.get('facturacion', {}).get('activo') == True:
+        modulos_activos.append('facturacion')
 
+    if x.get('empresa', {}).get('activo') == True:
+        modulos_activos.append('empresa')
+
+    contexto = {
+        'modulo_permiso': modulo_permiso,
+        'modulos_activos': modulos_activos
+    }
+
+    return render(request, 'main.html', contexto)
 
 
 @login_required

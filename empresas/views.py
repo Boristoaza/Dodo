@@ -5,10 +5,8 @@ from django.contrib.auth.models import User
 from django.contrib import messages
 
 from .models import Empresas, Sucursales, Empleados
-from usuarios.models import Roles , Modulos  , Modulos_permisos
+from usuarios.models import   Modulos  , Modulos_permisos ,Roles_usuario , Puestos_laborales
 from django.shortcuts import render, get_object_or_404
-
-
 
 
 @login_required
@@ -90,8 +88,11 @@ def listar_empleados(request):
 def registrar_empleados(request):
 
     empresa = Empresas.objects.filter(usuario_id=request.user)
+    roles_usuario =  Roles_usuario.objects.all().exclude(rol_nombre__in=['SUPERUSUARIO','ADMIN_EMPRESA'])
+    puestos_laborales = Puestos_laborales.objects.all()
+    
 
-    contexto = {'empresas': empresa }
+    contexto = {'empresas': empresa ,'roles':roles_usuario , 'puestos':puestos_laborales}
 
     if request.method == 'POST':
 

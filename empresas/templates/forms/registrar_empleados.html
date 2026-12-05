@@ -13,11 +13,6 @@ Registrar empleado | Dodo
 
         <div class="dodo-page-header-left">
 
-            <a href="{% url 'core:aplicaiones' %}" class="dodo-btn-back" title="Volver a Aplicaciones"
-                aria-label="Volver a Aplicaciones">
-                <i class="bi bi-arrow-left"></i>
-                <span>Volver</span>
-            </a>
 
             <div class="dodo-header-sep d-none d-sm-block"></div>
 
@@ -167,9 +162,11 @@ Registrar empleado | Dodo
 
                         <select name="rol" id="rol" class="form-select" required>
 
-                            <option value="ADM">Administrador de empresa</option>
-                            <option value="ASL">Supervisor</option>
-                            <option value="EMP" selected>Empleado</option>
+                            {% for rol in roles %}
+
+                            <option value="ADM">{{rol}}</option>
+                            {% endfor %}
+
 
                         </select>
 
@@ -210,10 +207,7 @@ Registrar empleado | Dodo
                             </span>
 
                             <select name="sucursal" id="sucursal" class="form-select" required>
-
-                                <option value="" disabled selected>
-                                    Seleccione su empresa
-                                </option>
+                             
 
                                 {% for empresa in empresas %}
                                 <option value="{{ empresa.id }}">
@@ -224,6 +218,29 @@ Registrar empleado | Dodo
                             </select>
 
                         </div>
+
+                    </div>
+                    <!-- CARGO LABORAL -->
+                    <div class="col-12 col-md-6">
+
+                        <label for="cargo" class="form-label fw-semibold small"
+                            style="color: var(--erp-text-secondary);">
+                            Cargo laboral <span style="color: var(--erp-primary);">*</span>
+                        </label>
+
+                        <select name="cargo" id="cargo" class="form-select" required>
+
+                            <option value="" disabled selected>
+                                Seleccione un cargo
+                            </option>
+
+                            {% for cargo in puestos %}
+                            <option value="{{ cargo.id }}">
+                                {{ cargo }}
+                            </option>
+                            {% endfor %}
+
+                        </select>
 
                     </div>
 
@@ -242,9 +259,7 @@ Registrar empleado | Dodo
 
                 <div class="d-flex gap-2">
 
-                    <a href="{% url 'core:aplicaiones' %}" class="btn dodo-btn-secondary">
-                        Cancelar
-                    </a>
+
 
                     <button type="submit" class="btn dodo-btn-primary">
                         <i class="bi bi-person-check-fill me-1"></i>

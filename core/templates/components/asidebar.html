@@ -1,17 +1,18 @@
 {% load static %}
 
-{# Sidebar principal de Dodo ERP inspirado en SAP Fiori #}
+{# Sidebar principal de Dodo #}
 <style>
 :root {
     --dodo-aside-width: 240px;
     --dodo-aside-collapsed: 68px;
     --dodo-aside-bg: #FFFFFF;
-    --dodo-aside-border: #D9DEE3;
-    --dodo-aside-text: #374151;
-    --dodo-aside-muted: #6B7280;
-    --dodo-aside-primary: #0A6ED1;
-    --dodo-aside-hover: #EFF2F5;
-    --dodo-aside-active-bg: rgba(10, 110, 209, .08);
+    --dodo-aside-border: #E2E8F0;
+    --dodo-aside-text: #334155;
+    --dodo-aside-muted: #64748B;
+    --dodo-aside-primary: #2A7B76;        /* Azul verdoso suave para íconos y estado activo */
+    --dodo-aside-primary-dark: #1F5E5A;   /* Tono más profundo para texto activo */
+    --dodo-aside-hover: #F4F7F7;
+    --dodo-aside-active-bg: #EBF5F4;
 }
 
 /* ASIDE */
@@ -44,17 +45,22 @@
     border: 0;
     background: transparent;
     color: var(--dodo-aside-text);
+    transition: background-color .15s ease, color .15s ease;
 }
 
 .dodo-aside-toggle {
     width: 36px;
     height: 36px;
     border-radius: 4px;
+    color: var(--dodo-aside-muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
-.dodo-aside-toggle:hover,
-.dodo-aside-link:hover {
+.dodo-aside-toggle:hover {
     background: var(--dodo-aside-hover);
+    color: var(--dodo-aside-primary);
 }
 
 .dodo-aside-nav {
@@ -83,12 +89,30 @@
     min-width: 20px;
     text-align: center;
     font-size: 1.1rem;
+    color: var(--dodo-aside-primary);
+    opacity: 0.85;
+    transition: opacity .15s ease, transform .15s ease;
+}
+
+.dodo-aside-link:hover {
+    background: var(--dodo-aside-hover);
+    color: #0F172A;
+}
+
+.dodo-aside-link:hover i {
+    opacity: 1;
 }
 
 .dodo-aside-link.active {
-    color: var(--dodo-aside-primary);
+    color: var(--dodo-aside-primary-dark);
+    font-weight: 600;
     background: var(--dodo-aside-active-bg);
     box-shadow: inset 3px 0 0 var(--dodo-aside-primary);
+}
+
+.dodo-aside-link.active i {
+    color: var(--dodo-aside-primary);
+    opacity: 1;
 }
 
 .dodo-aside-label {
@@ -167,6 +191,7 @@ body.dodo-aside-collapsed .dodo-aside-label {
     }
 }
 </style>
+
 <aside class="dodo-aside" id="dodoAside" aria-label="Navegación principal">
     <div class="dodo-aside-header">
         <button type="button"
@@ -179,27 +204,16 @@ body.dodo-aside-collapsed .dodo-aside-label {
     </div>
 
     <nav class="dodo-aside-nav">
-        <!-- <a href=""
-           class="dodo-aside-link {% if request.resolver_match.url_name == 'aplicaciones' %}active{% endif %}"
-           title="Aplicaciones">
-            <i class="bi bi-grid"></i>
-            <span class="dodo-aside-label">Aplicaciones</span>
-        </a> -->
-
-
-        {% if 'productos' in modulos_activos  %}
-          
+        {% if 'productos' in modulos_activos %}
         <a href="{% url 'productos:productos' %}"
            class="dodo-aside-link {% if request.resolver_match.namespace == 'productos' %}active{% endif %}"
            title="Productos">
             <i class="bi bi-box-seam"></i>
             <span class="dodo-aside-label">Productos</span>
         </a>
-    
         {% endif %}
 
-        {% if  'inventario' in modulos_activos %}
-          
+        {% if 'inventario' in modulos_activos %}
         <a href="{% url 'inventario:inventario' %}"
            class="dodo-aside-link {% if request.resolver_match.namespace == 'inventario' %}active{% endif %}"
            title="Inventario">
@@ -209,18 +223,15 @@ body.dodo-aside-collapsed .dodo-aside-label {
         {% endif %}
         
         {% if 'proveedores' in modulos_activos %}
-          
-            <a href="{% url 'proveedores:proveedores' %}"
-            class="dodo-aside-link {% if request.resolver_match.namespace == 'proveedores' %}active{% endif %}"
-            title="Proveedores">
-                <i class="bi bi-truck"></i>
-                <span class="dodo-aside-label">Proveedores</span>
-            </a>
+        <a href="{% url 'proveedores:proveedores' %}"
+           class="dodo-aside-link {% if request.resolver_match.namespace == 'proveedores' %}active{% endif %}"
+           title="Proveedores">
+            <i class="bi bi-truck"></i>
+            <span class="dodo-aside-label">Proveedores</span>
+        </a>
         {% endif %}
 
-
         {% if 'compras' in modulos_activos %}
-          
         <a href="{% url 'compras:compras' %}"
            class="dodo-aside-link {% if request.resolver_match.namespace == 'compras' %}active{% endif %}"
            title="Compras">
@@ -230,7 +241,6 @@ body.dodo-aside-collapsed .dodo-aside-label {
         {% endif %}
 
         {% if 'ventas' in modulos_activos %}
-          
         <a href="{% url 'ventas:punto_venta' %}"
            class="dodo-aside-link {% if request.resolver_match.namespace == 'ventas' %}active{% endif %}"
            title="Ventas">
@@ -240,7 +250,6 @@ body.dodo-aside-collapsed .dodo-aside-label {
         {% endif %}
         
         {% if 'facturacion' in modulos_activos %}
-          
         <a href="{% url 'facturacion:facturacion' %}"
            class="dodo-aside-link {% if request.resolver_match.namespace == 'facturacion' %}active{% endif %}"
            title="Facturación">
@@ -249,15 +258,12 @@ body.dodo-aside-collapsed .dodo-aside-label {
         </a>
         {% endif %}
          
-        {% if 'empresa' in modulos_activos %}
-          
         <a href="{% url 'empresas:empresa' %}"
            class="dodo-aside-link {% if request.resolver_match.namespace == 'empresas' %}active{% endif %}"
            title="Mi Empresa">
             <i class="bi bi-building"></i>
             <span class="dodo-aside-label">Mi Empresa</span>
         </a>
-        {% endif %}
 
         {% if request.user.is_superuser %}
         <a href="{% url 'administracion:administracion' %}"

@@ -1,189 +1,172 @@
+<nav class="navbar navbar-dark dodo-shell-bar">
+    <div class="container-fluid px-3 px-md-4 h-100 d-flex align-items-center justify-content-between">
 
-<nav class="navbar navbar-dark dodo-shell-bar p-0">
-    <div class="container-fluid px-3 h-100 d-flex align-items-center justify-content-between">
-
-        <!-- LOGO -->
-        <a class="navbar-brand dodo-brand d-flex align-items-center gap-2 m-0 py-0 text-decoration-none"
+        <!-- MARCA / LOGO -->
+        <a class="navbar-brand dodo-brand d-flex align-items-center gap-2 m-0 p-0 text-decoration-none"
            href="">
+            <span class="dodo-brand-square d-flex align-items-center justify-content-center">
+                    <i class="bi bi-heart-pulse dodo-footer-icon" style="color: #FFFFFF;"></i>
 
-            <span class="dodo-brand-mark">Dodo.</span>
-            <span class="dodo-brand-sub">ERP</span>
-
+            </span>
+            <span class="dodo-brand-mark">Dodo<span class="dodo-brand-dot">.</span></span>
         </a>
 
-        <!-- ICONOS Y CONTEXTO -->
-        <div class="d-flex align-items-center gap-1 h-100">
-
-            <!-- APLICACIONES -->
-            <a href=""
-               class="dodo-shell-btn d-flex align-items-center justify-content-center text-decoration-none"
-               aria-label="Aplicaciones"
-               title="Aplicaciones">
-
-                <i class="bi bi-grid-3x3-gap"></i>
-
-            </a>
-
-            {% if user.is_authenticated %}
-
-                <div class="dodo-shell-divider mx-1"></div>
+        <!-- CONTEXTO Y PERFIL DE USUARIO -->
+        {% if user.is_authenticated %}
+            <div class="d-flex align-items-center h-100">
 
                 <!-- SUPERUSUARIO -->
                 {% if user.is_superuser %}
-
-                    <div class="d-flex align-items-center gap-2 px-2">
-
+                    <div class="dodo-context-block d-flex align-items-center gap-2 h-100 px-3">
                         <i class="bi bi-shield-check dodo-accent-icon"></i>
-
-                        <span class="dodo-user-label">
-                            Soyuz
-                        </span>
-
+                        <span class="dodo-context-text">Soyuz</span>
                     </div>
 
                 <!-- ADMINISTRADOR DE EMPRESA -->
                 {% elif user.empresa %}
-
-                    <div class="d-flex align-items-center gap-2 px-2">
-
+                    <div class="dodo-context-block d-none d-sm-flex align-items-center gap-2 h-100 px-3">
                         <i class="bi bi-building dodo-accent-icon"></i>
-
-                        <span class="d-none d-md-inline dodo-user-label">
-                            {{ user.empresa.nombre_empresa }}
-                        </span>
-
+                        <span class="dodo-context-text">{{ user.empresa.nombre_empresa }}</span>
                     </div>
 
                 <!-- EMPLEADO -->
                 {% elif user.empleado %}
-
-                    <div class="d-flex align-items-center gap-2 px-2">
-
+                    <div class="dodo-context-block d-none d-md-flex align-items-center gap-2 h-100 px-3">
                         <i class="bi bi-building dodo-accent-icon"></i>
-
-                        <span class="d-none d-md-inline dodo-user-label">
-                            {{ user.empleado.empresa.nombre_empresa }}
-                        </span>
-
-                        <div class="dodo-shell-divider mx-1"></div>
-
-                        <i class="bi bi-shop"></i>
-
-                        <span class="d-none d-md-inline dodo-user-label">
-                            {{ user.empleado.sucursal.nombre_sucursal }}
-                        </span>
-
+                        <span class="dodo-context-text">{{ user.empleado.empresa.nombre_empresa }}</span>
                     </div>
 
+                    <div class="dodo-v-divider d-none d-md-block"></div>
+
+                    <div class="dodo-context-block d-none d-md-flex align-items-center gap-2 h-100 px-3">
+                        <i class="bi bi-shop dodo-accent-icon"></i>
+                        <span class="dodo-context-text">{{ user.empleado.sucursal.nombre_sucursal }}</span>
+                    </div>
                 {% endif %}
 
-                <div class="dodo-shell-divider mx-1"></div>
+                <div class="dodo-v-divider"></div>
 
-                <!-- PERFIL DEL USUARIO -->
+                <!-- BOTÓN DE PERFIL -->
                 <a href="{% url 'usuarios:perfil' %}"
-                   class="dodo-shell-btn dodo-shell-user d-flex align-items-center gap-2 text-decoration-none"
+                   class="dodo-user-link d-flex align-items-center gap-2 h-100 px-3 text-decoration-none"
                    aria-label="Mi perfil"
                    title="Mi perfil">
 
-                    <i class="bi bi-person-circle"></i>
+                    <i class="bi bi-person-circle dodo-user-icon"></i>
 
-                    <span class="dodo-user-label">
+                    <span class="dodo-user-name">
                         {{ user.get_full_name|default:user.get_username }}
                     </span>
 
                 </a>
 
-            {% endif %}
-
-        </div>
+            </div>
+        {% endif %}
 
     </div>
 </nav>
 
 
 <style>
-
     :root {
-        --erp-shell-bg: #1D2D3E;
-        --erp-shell-border: #2B3F54;
-        --erp-shell-hover: #2A4158;
-        --erp-shell-active-bg: #152230;
-        --erp-text-shell: #F8FAFC;
-        --erp-text-shell-muted: #CBD5E1;
-        --erp-primary: #0A6ED1;
-        --erp-primary-soft: #4DA3FF;
+        --dodo-bg: crimson; /* #DC143C */
+        --dodo-border: rgba(255, 255, 255, 0.18);
+        --dodo-hover-bg: rgba(0, 0, 0, 0.18);
+        --dodo-active-bg: rgba(0, 0, 0, 0.30);
+        --dodo-text: #FFFFFF;
+        --dodo-text-muted: rgba(255, 255, 255, 0.9);
+        --dodo-accent: #FFD6DE;
     }
 
     .dodo-shell-bar {
-        background-color: var(--erp-shell-bg);
-        border-bottom: 1px solid var(--erp-shell-border);
+        background-color: var(--dodo-bg);
+        border-bottom: 1px solid var(--dodo-border);
         height: 48px;
         min-height: 48px;
+        padding: 0;
     }
 
+    /* LOGO */
     .dodo-brand {
-        color: var(--erp-text-shell);
-        letter-spacing: 0.04em;
-        font-size: 0.95rem;
+        color: var(--dodo-text);
+    }
+
+    .dodo-brand:hover {
+        color: var(--dodo-text);
+    }
+
+    .dodo-brand-square {
+        width: 24px;
+        height: 24px;
+        background-color: rgba(255, 255, 255, 0.16);
+        border: 1px solid rgba(255, 255, 255, 0.28);
+        border-radius: 4px;
+        font-size: 0.85rem;
+        color: var(--dodo-text);
     }
 
     .dodo-brand-mark {
         font-weight: 700;
-        color: var(--erp-text-shell);
+        font-size: 1.05rem;
+        letter-spacing: 0.02em;
+        color: var(--dodo-text);
     }
 
-    .dodo-brand-sub {
-        font-weight: 600;
-        font-size: 0.7rem;
-        color: var(--erp-primary-soft);
-        border: 1px solid rgba(77, 163, 255, 0.35);
-        background-color: rgba(10, 110, 209, 0.18);
-        padding: 1px 5px;
-        border-radius: 3px;
-        letter-spacing: 0.06em;
+    .dodo-brand-dot {
+        color: var(--dodo-accent);
     }
 
-    .dodo-shell-divider {
-        width: 1px;
-        height: 22px;
-        background-color: var(--erp-shell-border);
-    }
-
-    .dodo-shell-btn {
-        color: var(--erp-text-shell-muted);
-        height: 34px;
-        min-width: 34px;
-        padding: 0 8px;
-        border-radius: 4px;
-        border: 1px solid transparent;
-        font-size: 1rem;
-        transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-    }
-
-    .dodo-shell-btn:hover,
-    .dodo-shell-btn:focus-visible {
-        background-color: var(--erp-shell-hover);
-        border-color: rgba(255, 255, 255, 0.12);
-        color: var(--erp-text-shell);
-    }
-
-    .dodo-shell-btn:active {
-        background-color: var(--erp-shell-active-bg);
-    }
-
-    .dodo-shell-user {
-        padding: 0 10px;
-    }
-
-    .dodo-user-label {
-        font-size: 0.8125rem;
+    /* BLOQUES DE CONTEXTO Y DIVISORES */
+    .dodo-context-block {
+        font-size: 0.8rem;
         font-weight: 500;
-        color: var(--erp-text-shell);
-        font-variant-numeric: tabular-nums;
+        color: var(--dodo-text-muted);
+    }
+
+    .dodo-context-text {
+        white-space: nowrap;
     }
 
     .dodo-accent-icon {
-        color: var(--erp-primary-soft);
+        color: var(--dodo-accent);
+        font-size: 0.9rem;
     }
 
+    .dodo-v-divider {
+        width: 1px;
+        height: 20px;
+        background-color: var(--dodo-border);
+    }
+
+    /* PERFIL DE USUARIO */
+    .dodo-user-link {
+        color: var(--dodo-text);
+        transition: background-color 0.15s ease;
+    }
+
+    .dodo-user-link:hover,
+    .dodo-user-link:focus-visible {
+        background-color: var(--dodo-hover-bg);
+        color: var(--dodo-text);
+    }
+
+    .dodo-user-link:active {
+        background-color: var(--dodo-active-bg);
+    }
+
+    .dodo-user-icon {
+        font-size: 1rem;
+        color: var(--dodo-text);
+    }
+
+    .dodo-user-name {
+        font-size: 0.8125rem;
+        font-weight: 500;
+        color: var(--dodo-text);
+        max-width: 170px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        font-variant-numeric: tabular-nums;
+    }
 </style>

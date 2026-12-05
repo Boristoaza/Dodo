@@ -1,30 +1,24 @@
+<footer class="dodo-footer mt-auto">
+    <div class="container-fluid px-3 px-md-4 h-100 d-flex align-items-center">
+        <div class="row w-100 align-items-center justify-content-between gy-2 m-0">
 
-<footer class="dodo-footer mt-auto py-3">
-    <div class="container-fluid px-4">
-        <div class="row align-items-center gy-2">
-
-            <!-- Columna Izquierda: Marca y Copyright -->
-            <div class="col-md-6 text-center text-md-start">
-                <div class="d-flex align-items-center justify-content-center justify-content-md-start gap-2 mb-1">
+            <!-- Marca y Copyright -->
+            <div class="col-12 col-md-auto p-0 d-flex flex-column flex-sm-row align-items-center gap-1 gap-sm-3 text-center text-sm-start">
+                <div class="d-flex align-items-center gap-2">
+                    <i class="bi bi-heart-pulse dodo-footer-icon"></i>
                     <span class="dodo-footer-brand">DODO PHARMA SYSTEM</span>
-                    <span class="dodo-footer-badge">ERP</span>
                 </div>
+                <span class="dodo-footer-divider d-none d-sm-inline-block"></span>
                 <p class="dodo-footer-copy mb-0">
                     &copy; <span id="current-year"></span> Dodo. Todos los derechos reservados.
                 </p>
             </div>
 
-            <!-- Columna Derecha: Navegación y Versión -->
-            <div class="col-md-6 text-center text-md-end">
-                <ul class="list-inline mb-0 dodo-footer-meta">
-                    <li class="list-inline-item">
-                        <a href="" class="text-decoration-none dodo-footer-link">Inicio</a>
-                    </li>
-                    <li class="list-inline-item dodo-footer-sep px-1">&bull;</li>
-                    <li class="list-inline-item">
-                        <span class="dodo-footer-version">Versión 1.0</span>
-                    </li>
-                </ul>
+            <!-- Enlaces y Versión -->
+            <div class="col-12 col-md-auto p-0 d-flex align-items-center justify-content-center justify-content-md-end gap-3">
+                <a href="" class="text-decoration-none dodo-footer-link">Inicio</a>
+                <span class="dodo-footer-divider"></span>
+                <span class="dodo-footer-version">Versión 1.0</span>
             </div>
 
         </div>
@@ -33,64 +27,67 @@
 
 <style>
     :root {
-        --erp-footer-bg: #1D2D3E;
-        --erp-footer-border: #2B3F54;
-        --erp-text-footer: #F8FAFC;
-        --erp-text-footer-muted: #94A3B8;
-        --erp-text-footer-link: #CBD5E1;
-        --erp-primary-soft: #4DA3FF;
+        --dodo-footer-bg: #FFFFFF;
+        --dodo-footer-border: #E2E8F0;
+        --dodo-footer-text: #334155;
+        --dodo-footer-muted: #64748B;
+        --dodo-footer-link-hover: #1F5E5A;
+        --dodo-footer-accent: #2A7B76;
     }
 
     .dodo-footer {
-        background-color: var(--erp-footer-bg);
-        border-top: 1px solid var(--erp-footer-border);
-        color: var(--erp-text-footer);
+        background-color: var(--dodo-footer-bg);
+        border-top: 1px solid var(--dodo-footer-border);
+        color: var(--dodo-footer-text);
+        min-height: 46px;
+        padding: 8px 0;
+    }
+
+    .dodo-footer-icon {
+        color: var(--dodo-footer-accent);
+        font-size: 0.9rem;
     }
 
     .dodo-footer-brand {
-        font-size: 0.8125rem;
+        font-size: 0.78rem;
         font-weight: 700;
         letter-spacing: 0.04em;
-        color: var(--erp-text-footer);
-    }
-
-    .dodo-footer-badge {
-        font-size: 0.65rem;
-        font-weight: 600;
-        letter-spacing: 0.06em;
-        color: var(--erp-primary-soft);
-        background-color: rgba(10, 110, 209, 0.18);
-        border: 1px solid rgba(77, 163, 255, 0.35);
-        padding: 1px 5px;
-        border-radius: 3px;
+        color: var(--dodo-footer-text);
     }
 
     .dodo-footer-copy,
-    .dodo-footer-version,
-    .dodo-footer-sep {
+    .dodo-footer-version {
         font-size: 0.75rem;
-        color: var(--erp-text-footer-muted);
+        color: var(--dodo-footer-muted);
         font-variant-numeric: tabular-nums;
     }
 
-    .dodo-footer-meta {
-        font-size: 0.75rem;
+    .dodo-footer-divider {
+        width: 1px;
+        height: 14px;
+        background-color: var(--dodo-footer-border);
     }
 
     .dodo-footer-link {
-        color: var(--erp-text-footer-link);
+        color: var(--dodo-footer-text);
+        font-size: 0.75rem;
         font-weight: 500;
         transition: color 0.15s ease;
     }
 
     .dodo-footer-link:hover,
     .dodo-footer-link:focus-visible {
-        color: var(--erp-text-footer);
+        color: var(--dodo-footer-link-hover);
         text-decoration: underline !important;
         text-underline-offset: 3px;
     }
 </style>
 
 <script>
-    document.getElementById('current-year').textContent = new Date().getFullYear();
+    (() => {
+        const yearEl = document.getElementById('current-year');
+        if (yearEl) {
+            yearEl.textContent = new Date().getFullYear();
+        }
+    })();
 </script>

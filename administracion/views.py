@@ -4,14 +4,15 @@ from django.contrib.auth.models import User
 from django.contrib import messages
 from django.db import transaction, IntegrityError
 from empresas.models import Empresas
-
+from usuarios.models import Roles_usuario
 
 def administracion_view(request):
     return render(request, 'views/administracion.html')
 
 
 def crear_cliente(request):
-
+    roles_usuario = Roles_usuario.objects.all()
+    contexto = {'roles':roles_usuario}
     if request.method == 'POST':
 
         # DATOS DEL CLIENTE
@@ -84,5 +85,5 @@ def crear_cliente(request):
                 request,
                 f'Error al registrar el cliente: {e}'
             )
-
-    return render(request, 'forms/registrar_cliente.html')
+     
+    return render(request, 'forms/registrar_cliente.html',contexto)
