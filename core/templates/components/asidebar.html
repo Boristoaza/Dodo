@@ -1,16 +1,20 @@
 {% load static %}
 
 {# Sidebar principal de Dodo #}
+
 <style>
 :root {
     --dodo-aside-width: 240px;
     --dodo-aside-collapsed: 68px;
     --dodo-aside-bg: #FFFFFF;
     --dodo-aside-border: #E2E8F0;
+    --dodo-aside-divider: #EEF2F6;
     --dodo-aside-text: #334155;
     --dodo-aside-muted: #64748B;
-    --dodo-aside-primary: #2A7B76;        /* Azul verdoso suave para íconos y estado activo */
-    --dodo-aside-primary-dark: #1F5E5A;   /* Tono más profundo para texto activo */
+    --dodo-aside-icon: #64748B;
+    --dodo-aside-icon-hover: #334155;
+    --dodo-aside-primary: #2A7B76;
+    --dodo-aside-primary-dark: #1F5E5A;
     --dodo-aside-hover: #F4F7F7;
     --dodo-aside-active-bg: #EBF5F4;
 }
@@ -18,8 +22,8 @@
 /* ASIDE */
 .dodo-aside {
     position: relative;
-    flex: 0 0 var(--dodo-aside-width);
-    width: var(--dodo-aside-width);
+    flex: 0 0 var(--dodo-aside-collapsed);
+    width: var(--dodo-aside-collapsed);
     align-self: stretch;
     background: var(--dodo-aside-bg);
     border-right: 1px solid var(--dodo-aside-border);
@@ -30,14 +34,54 @@
     transition: flex-basis .2s ease, width .2s ease;
 }
 
+/* CABECERA CON BUSCADOR Y BOTÓN */
 .dodo-aside-header {
     min-height: 52px;
     display: flex;
     align-items: center;
-    justify-content: flex-end;
-    padding: 0 12px;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 0;
     border-bottom: 1px solid var(--dodo-aside-border);
     flex-shrink: 0;
+}
+
+.dodo-aside-search-wrap {
+    display: none;
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    align-items: center;
+}
+
+.dodo-aside-search-icon {
+    position: absolute;
+    left: 10px;
+    font-size: .85rem;
+    color: var(--dodo-aside-icon);
+    pointer-events: none;
+}
+
+.dodo-aside-search {
+    width: 100%;
+    height: 34px;
+    padding: 0 10px 0 30px;
+    font-size: .8125rem;
+    color: var(--dodo-aside-text);
+    background: #F8FAFC;
+    border: 1px solid var(--dodo-aside-border);
+    border-radius: 4px;
+    outline: none;
+    transition: border-color .15s ease, background-color .15s ease;
+}
+
+.dodo-aside-search:focus {
+    background: #FFFFFF;
+    border-color: var(--dodo-aside-primary);
+}
+
+.dodo-aside-search::placeholder {
+    color: var(--dodo-aside-muted);
 }
 
 .dodo-aside-toggle,
@@ -48,50 +92,67 @@
     transition: background-color .15s ease, color .15s ease;
 }
 
+/* BOTÓN */
 .dodo-aside-toggle {
     width: 36px;
     height: 36px;
+    flex-shrink: 0;
     border-radius: 4px;
-    color: var(--dodo-aside-muted);
+    color: var(--dodo-aside-icon);
     display: flex;
     align-items: center;
     justify-content: center;
 }
 
+.dodo-aside-toggle i {
+    font-size: 1.05rem;
+    color: var(--dodo-aside-icon);
+}
+
 .dodo-aside-toggle:hover {
     background: var(--dodo-aside-hover);
-    color: var(--dodo-aside-primary);
+    color: var(--dodo-aside-icon-hover);
 }
 
+.dodo-aside-toggle:hover i {
+    color: var(--dodo-aside-icon-hover);
+}
+
+/* NAVEGACIÓN */
 .dodo-aside-nav {
-    padding: 10px 8px;
+    padding: 4px 8px;
     display: flex;
     flex-direction: column;
-    gap: 4px;
 }
 
+/* ENLACES SEPARADOS POR RAYA GRIS FINA */
 .dodo-aside-link {
     min-height: 44px;
     width: 100%;
     display: flex;
     align-items: center;
+    justify-content: center;
     gap: 14px;
-    padding: 0 12px;
-    border-radius: 4px;
+    padding: 0;
+    border-radius: 0;
+    border-bottom: 1px solid var(--dodo-aside-divider);
     text-decoration: none;
     white-space: nowrap;
     font-size: .875rem;
     font-weight: 500;
 }
 
+.dodo-aside-link:last-child {
+    border-bottom: 0;
+}
+
 .dodo-aside-link i {
     width: 20px;
     min-width: 20px;
     text-align: center;
-    font-size: 1.1rem;
-    color: var(--dodo-aside-primary);
-    opacity: 0.85;
-    transition: opacity .15s ease, transform .15s ease;
+    font-size: 1.05rem;
+    color: var(--dodo-aside-icon);
+    transition: color .15s ease, transform .15s ease;
 }
 
 .dodo-aside-link:hover {
@@ -100,7 +161,7 @@
 }
 
 .dodo-aside-link:hover i {
-    opacity: 1;
+    color: var(--dodo-aside-icon-hover);
 }
 
 .dodo-aside-link.active {
@@ -111,42 +172,49 @@
 }
 
 .dodo-aside-link.active i {
-    color: var(--dodo-aside-primary);
-    opacity: 1;
+    color: #475569;
 }
 
+/* ETIQUETAS */
 .dodo-aside-label {
+    display: none;
     overflow: hidden;
-    opacity: 1;
+    opacity: 0;
     transition: opacity .15s ease;
 }
 
-/* CONTRAÍDO */
-body.dodo-aside-collapsed .dodo-aside {
-    flex-basis: var(--dodo-aside-collapsed);
-    width: var(--dodo-aside-collapsed);
+/* ==================================
+   SIDEBAR EXPANDIDO
+================================== */
+
+body.dodo-aside-expanded .dodo-aside {
+    flex-basis: var(--dodo-aside-width);
+    width: var(--dodo-aside-width);
 }
 
-body.dodo-aside-collapsed .dodo-aside-header {
-    justify-content: center;
-    padding: 0;
+body.dodo-aside-expanded .dodo-aside-header {
+    justify-content: space-between;
+    padding: 8px 10px;
 }
 
-body.dodo-aside-collapsed .dodo-aside-nav {
-    padding-right: 8px;
-    padding-left: 8px;
+body.dodo-aside-expanded .dodo-aside-search-wrap {
+    display: flex;
 }
 
-body.dodo-aside-collapsed .dodo-aside-link {
-    justify-content: center;
-    padding: 0;
+body.dodo-aside-expanded .dodo-aside-link {
+    justify-content: flex-start;
+    padding: 0 12px;
 }
 
-body.dodo-aside-collapsed .dodo-aside-label {
-    display: none;
+body.dodo-aside-expanded .dodo-aside-label {
+    display: inline;
+    opacity: 1;
 }
 
-/* MÓVILES */
+/* ==================================
+   MÓVILES
+================================== */
+
 @media (max-width: 767.98px) {
 
     .dodo-layout {
@@ -171,18 +239,23 @@ body.dodo-aside-collapsed .dodo-aside-label {
         transform: translateX(0);
     }
 
-    body.dodo-aside-collapsed .dodo-aside {
-        width: var(--dodo-aside-width);
-        flex: none;
+    .dodo-aside-header {
+        justify-content: space-between;
+        padding: 8px 10px;
     }
 
-    body.dodo-aside-collapsed .dodo-aside-label {
-        display: inline;
+    .dodo-aside-search-wrap {
+        display: flex;
     }
 
-    body.dodo-aside-collapsed .dodo-aside-link {
-        justify-content: flex-start;
-        padding: 0 12px;
+    .dodo-aside-label {
+        display: inline !important;
+        opacity: 1;
+    }
+
+    .dodo-aside-link {
+        justify-content: flex-start !important;
+        padding: 0 12px !important;
     }
 
     .dodo-main-content {
@@ -192,102 +265,184 @@ body.dodo-aside-collapsed .dodo-aside-label {
 }
 </style>
 
+
 <aside class="dodo-aside" id="dodoAside" aria-label="Navegación principal">
+
     <div class="dodo-aside-header">
+
+        <div class="dodo-aside-search-wrap">
+            <i class="bi bi-search dodo-aside-search-icon" aria-hidden="true"></i>
+            <input type="search"
+                   class="dodo-aside-search"
+                   id="dodoAsideSearch"
+                   placeholder="Buscar..."
+                   aria-label="Buscar módulo">
+        </div>
+
         <button type="button"
                 class="dodo-aside-toggle"
                 id="dodoAsideToggle"
                 aria-label="Contraer o expandir menú"
                 title="Contraer o expandir menú">
-            <i class="bi bi-layout-sidebar-inset"></i>
+
+            <i class="bi bi-layout-sidebar-inset-reverse"></i>
+
         </button>
+
     </div>
 
-    <nav class="dodo-aside-nav">
+    <nav class="dodo-aside-nav" id="dodoAsideNav">
+
         {% if 'productos' in modulos_activos %}
         <a href="{% url 'productos:productos' %}"
            class="dodo-aside-link {% if request.resolver_match.namespace == 'productos' %}active{% endif %}"
            title="Productos">
-            <i class="bi bi-box-seam"></i>
+
+            <i class="bi bi-box-seam-fill"></i>
             <span class="dodo-aside-label">Productos</span>
+
         </a>
         {% endif %}
+
 
         {% if 'inventario' in modulos_activos %}
         <a href="{% url 'inventario:inventario' %}"
            class="dodo-aside-link {% if request.resolver_match.namespace == 'inventario' %}active{% endif %}"
            title="Inventario">
+
             <i class="bi bi-boxes"></i>
             <span class="dodo-aside-label">Inventario</span>
+
         </a>
         {% endif %}
-        
+
+
         {% if 'proveedores' in modulos_activos %}
         <a href="{% url 'proveedores:proveedores' %}"
            class="dodo-aside-link {% if request.resolver_match.namespace == 'proveedores' %}active{% endif %}"
            title="Proveedores">
-            <i class="bi bi-truck"></i>
+
+            <i class="bi bi-truck-flatbed"></i>
             <span class="dodo-aside-label">Proveedores</span>
+
         </a>
         {% endif %}
+
 
         {% if 'compras' in modulos_activos %}
         <a href="{% url 'compras:compras' %}"
            class="dodo-aside-link {% if request.resolver_match.namespace == 'compras' %}active{% endif %}"
            title="Compras">
-            <i class="bi bi-cart-plus"></i>
+
+            <i class="bi bi-cart-plus-fill"></i>
             <span class="dodo-aside-label">Compras</span>
+
         </a>
         {% endif %}
+
 
         {% if 'ventas' in modulos_activos %}
         <a href="{% url 'ventas:punto_venta' %}"
            class="dodo-aside-link {% if request.resolver_match.namespace == 'ventas' %}active{% endif %}"
            title="Ventas">
-            <i class="bi bi-cart-check"></i>
+
+            <i class="bi bi-cart-check-fill"></i>
             <span class="dodo-aside-label">Ventas</span>
+
         </a>
         {% endif %}
-        
+
+
         {% if 'facturacion' in modulos_activos %}
         <a href="{% url 'facturacion:facturacion' %}"
            class="dodo-aside-link {% if request.resolver_match.namespace == 'facturacion' %}active{% endif %}"
            title="Facturación">
-            <i class="bi bi-receipt"></i>
+
+            <i class="bi bi-receipt-cutoff"></i>
             <span class="dodo-aside-label">Facturación</span>
+
         </a>
         {% endif %}
-         
+
+
         <a href="{% url 'empresas:empresa' %}"
            class="dodo-aside-link {% if request.resolver_match.namespace == 'empresas' %}active{% endif %}"
            title="Mi Empresa">
-            <i class="bi bi-building"></i>
+
+            <i class="bi bi-building-fill"></i>
             <span class="dodo-aside-label">Mi Empresa</span>
+
         </a>
+
 
         {% if request.user.is_superuser %}
         <a href="{% url 'administracion:administracion' %}"
            class="dodo-aside-link {% if request.resolver_match.namespace == 'administracion' %}active{% endif %}"
            title="Administración">
-            <i class="bi bi-shield-lock"></i>
+
+            <i class="bi bi-shield-lock-fill"></i>
             <span class="dodo-aside-label">Administración</span>
+
         </a>
         {% endif %}
+
     </nav>
+
 </aside>
 
+
 <script>
-    (() => {
-        const toggle = document.getElementById('dodoAsideToggle');
+(() => {
 
-        if (!toggle) return;
+    const toggle = document.getElementById('dodoAsideToggle');
+    const searchInput = document.getElementById('dodoAsideSearch');
+    const links = Array.from(document.querySelectorAll('#dodoAsideNav .dodo-aside-link'));
+    const body = document.body;
+    const clave = 'dodoAsideExpanded';
 
-        toggle.addEventListener('click', () => {
-            if (window.innerWidth <= 767.98) {
-                document.body.classList.toggle('dodo-aside-mobile-open');
-            } else {
-                document.body.classList.toggle('dodo-aside-collapsed');
+    if (!toggle) return;
+
+    // Recuperar el estado guardado
+    const expandido = localStorage.getItem(clave) === 'true';
+
+    if (expandido) {
+        body.classList.add('dodo-aside-expanded');
+    } else {
+        body.classList.remove('dodo-aside-expanded');
+    }
+
+    // Botón para expandir o contraer
+    toggle.addEventListener('click', () => {
+
+        if (window.innerWidth <= 767.98) {
+
+            body.classList.toggle('dodo-aside-mobile-open');
+
+        } else {
+
+            const isExpanded = body.classList.toggle('dodo-aside-expanded');
+
+            localStorage.setItem(clave, isExpanded);
+
+            if (isExpanded && searchInput) {
+                searchInput.focus();
             }
+
+        }
+
+    });
+
+    // Filtrar módulos desde el buscador
+    if (searchInput) {
+        searchInput.addEventListener('input', () => {
+            const term = searchInput.value.trim().toLowerCase();
+
+            links.forEach((link) => {
+                const label = (link.querySelector('.dodo-aside-label')?.textContent || link.title || '').toLowerCase();
+                link.style.display = !term || label.includes(term) ? '' : 'none';
+            });
         });
-    })();
+    }
+
+})();
 </script>

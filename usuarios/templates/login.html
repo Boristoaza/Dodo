@@ -1,31 +1,181 @@
 {% extends 'master.html' %}
 {% load static %}
 
-
 {% block title %}
 Iniciar sesión | Dodo ERP
 {% endblock %}
+
 {% block content %}
 
-<div class="container-fluid p-0">
+<style>
+    .dodo-login-wrap {
+        --dodo-nav-blue: rgb(7, 63, 148);
+        --dodo-nav-blue-dark: rgb(5, 47, 112);
+        --dodo-nav-blue-soft: rgba(255, 255, 255, 0.12);
+        --dodo-nav-blue-border: rgba(255, 255, 255, 0.22);
+        --dodo-pure-white: #FFFFFF;
+        --dodo-card-white: #FFFFFF;
+        --dodo-soft-field: #F8FAFC;
+        --dodo-line: #E2E8F0;
+        background-color: var(--dodo-pure-white);
+    }
+
+    .dodo-login-brand-panel {
+        background-color: var(--dodo-nav-blue);
+        color: #FFFFFF;
+        border-right: 1px solid var(--dodo-nav-blue-dark);
+    }
+
+    .dodo-login-pill {
+        background-color: var(--dodo-nav-blue-soft);
+        border: 1px solid var(--dodo-nav-blue-border);
+        color: #FFFFFF;
+        border-radius: 4px;
+        font-size: 0.75rem;
+        letter-spacing: 0.04em;
+    }
+
+    .dodo-login-feature-card {
+        background-color: var(--dodo-nav-blue-soft);
+        border: 1px solid var(--dodo-nav-blue-border);
+        border-radius: 6px;
+        color: #FFFFFF;
+    }
+
+    .dodo-login-form-panel {
+        background-color: var(--dodo-pure-white);
+    }
+
+    .dodo-login-card {
+        background-color: var(--dodo-card-white);
+        border: 1px solid var(--dodo-line);
+        border-radius: 8px;
+        box-shadow: 0 8px 24px rgba(7, 63, 148, 0.06);
+    }
+
+    .dodo-login-card .form-control {
+        background-color: var(--dodo-soft-field);
+        border-color: #CBD5E1;
+    }
+
+    .dodo-login-card .form-control:focus {
+        background-color: #FFFFFF;
+        border-color: var(--dodo-nav-blue);
+        box-shadow: 0 0 0 0.2rem rgba(7, 63, 148, 0.14);
+    }
+
+    .dodo-login-submit {
+        background-color: var(--dodo-nav-blue);
+        border-color: var(--dodo-nav-blue);
+        color: #FFFFFF;
+        font-weight: 600;
+    }
+
+    .dodo-login-submit:hover,
+    .dodo-login-submit:focus-visible {
+        background-color: var(--dodo-nav-blue-dark);
+        border-color: var(--dodo-nav-blue-dark);
+        color: #FFFFFF;
+    }
+</style>
+
+<div class="container-fluid p-0 dodo-login-wrap">
     <div class="row g-0 min-vh-100">
 
-        <!-- LADO IZQUIERDO: FORMULARIO DE ACCESO -->
-        <div class="col-lg-6 d-flex align-items-center justify-content-center p-4 p-md-5"
-            style="background-color: var(--erp-surface);">
+        <!-- LADO IZQUIERDO: PROPUESTA DE VALOR DODO Y SOYUZ S.A. -->
+        <div class="col-lg-7 d-flex align-items-center justify-content-center p-4 p-md-5 dodo-login-brand-panel">
+            <div class="w-100" style="max-width: 580px;">
 
-            <div class="w-100" style="max-width: 400px;">
+                <span class="dodo-login-pill d-inline-block px-3 py-1 fw-semibold mb-3">
+                    DODO SISTEMA DE FARMACIAS ONLINE
+                </span>
 
-                <div class="d-flex align-items-center gap-2 mb-4">
-                    <span class="dodo-brand-mark fs-4" style="color: var(--erp-shell-bg);">Dodo.</span>
-                    <span class="dodo-brand-sub">ERP FARMACIA</span>
+                <h1 class="h2 fw-bold mb-3 text-white">
+                    Administra tu farmacia sin complicaciones y maximiza el rendimiento de tu negocio
+                </h1>
+
+                <p class="mb-4" style="color: rgba(255, 255, 255, 0.92); font-size: 0.95rem; line-height: 1.6;">
+                    Dodo es un sistema online accesible, económico y de alto rendimiento, diseñado para que
+                    cualquier farmacia ordene su operación diaria, reduzca mermas y venda más desde el primer día.
+                </p>
+
+                <div class="row g-3 mb-4">
+                    <div class="col-sm-6">
+                        <div class="p-3 h-100 dodo-login-feature-card">
+                            <div class="fw-semibold mb-1" style="font-size: 0.875rem;">
+                                <i class="bi bi-cart-check-fill me-1"></i> Punto de venta ágil
+                            </div>
+                            <div style="color: rgba(255, 255, 255, 0.85); font-size: 0.78rem;">
+                                Cobros rápidos en mostrador, control de caja y atención fluida sin filas largas.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-6">
+                        <div class="p-3 h-100 dodo-login-feature-card">
+                            <div class="fw-semibold mb-1" style="font-size: 0.875rem;">
+                                <i class="bi bi-boxes me-1"></i> Manejo de inventario
+                            </div>
+                            <div style="color: rgba(255, 255, 255, 0.85); font-size: 0.78rem;">
+                                Existencias al día, control de lotes, vencimientos y alertas de reposición.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-6">
+                        <div class="p-3 h-100 dodo-login-feature-card">
+                            <div class="fw-semibold mb-1" style="font-size: 0.875rem;">
+                                <i class="bi bi-graph-up-arrow me-1"></i> Mayor rentabilidad
+                            </div>
+                            <div style="color: rgba(255, 255, 255, 0.85); font-size: 0.78rem;">
+                                Solución económica con alto retorno operativo para farmacias y sucursales.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-6">
+                        <div class="p-3 h-100 dodo-login-feature-card">
+                            <div class="fw-semibold mb-1" style="font-size: 0.875rem;">
+                                <i class="bi bi-cloud-check-fill me-1"></i> 100% en línea
+                            </div>
+                            <div style="color: rgba(255, 255, 255, 0.85); font-size: 0.78rem;">
+                                Consulta ventas, compras, facturación y stock desde cualquier lugar.
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
-                <h1 class="h4 fw-semibold mb-1" style="color: var(--erp-text-primary);">
+                <div class="p-3 dodo-login-feature-card d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-2">
+                    <div>
+                        <div class="fw-semibold" style="font-size: 0.82rem;">
+                            Desarrollado por Soyuz S.A.
+                        </div>
+                        <div style="color: rgba(255, 255, 255, 0.82); font-size: 0.75rem;">
+                            Tecnología confiable y accesible para impulsar el crecimiento de tu farmacia.
+                        </div>
+                    </div>
+                    <span class="dodo-login-pill px-2 py-1 fw-semibold text-nowrap">
+                        Soyuz S.A.
+                    </span>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- LADO DERECHO: CARD DE INICIO DE SESIÓN -->
+        <div class="col-lg-5 d-flex align-items-center justify-content-center p-4 p-md-5 dodo-login-form-panel">
+            <div class="w-100 dodo-login-card p-4 p-sm-5" style="max-width: 420px;">
+
+                <div class="d-flex align-items-center gap-2 mb-3">
+                    <span class="dodo-brand-mark fs-4" style="color: var(--dodo-nav-blue);">Dodo.</span>
+                    <span class="dodo-brand-sub">SISTEMA DE FARMACIAS</span>
+                </div>
+
+                <h2 class="h4 fw-bold mb-1" style="color: var(--erp-text-primary);">
                     Iniciar sesión
-                </h1>
+                </h2>
                 <p class="mb-4" style="color: var(--erp-text-muted); font-size: 0.875rem;">
-                    Ingresa tus credenciales para acceder al panel operativo.
+                    Accede a tu cuenta para gestionar ventas, inventario y sucursales.
                 </p>
 
                 {% if error %}
@@ -38,7 +188,7 @@ Iniciar sesión | Dodo ERP
                     {% csrf_token %}
 
                     <div class="mb-3">
-                        <label for="correo" class="form-label">
+                        <label for="correo" class="form-label fw-medium">
                             Correo electrónico
                         </label>
                         <input type="email" class="form-control" id="correo" name="correo"
@@ -46,108 +196,26 @@ Iniciar sesión | Dodo ERP
                     </div>
 
                     <div class="mb-4">
-                        <label for="contrasenia" class="form-label">
+                        <label for="contrasenia" class="form-label fw-medium">
                             Contraseña
                         </label>
                         <input type="password" class="form-control" id="contrasenia" name="contrasenia"
                             placeholder="Ingresa tu contraseña" autocomplete="current-password" required>
                     </div>
 
-                    <button type="submit" class="btn dodo-btn-primary w-100 py-2">
-                        Acceder al sistema
+                    <button type="submit" class="btn dodo-login-submit w-100 py-2">
+                        Ingresar a Dodo
                     </button>
 
                 </form>
 
-                <div class="dodo-info-box p-3 mt-4">
-                    <div class="fw-semibold" style="color: var(--erp-text-primary); font-size: 0.75rem;">
-                        Control centralizado de sucursales
-                    </div>
-                    <div class="mt-1" style="color: var(--erp-text-secondary); font-size: 0.75rem;">
-                        Inventario, lotes, vencimientos y punto de venta en tiempo real.
-                    </div>
-                </div>
-
-                <div class="text-center mt-4">
+                <div class="text-center mt-4 pt-3" style="border-top: 1px solid var(--dodo-line);">
                     <small class="erp-tabular d-block" style="color: var(--erp-text-muted); font-size: 0.75rem;">
-                        © 2026 Dodo ERP · Todos los derechos reservados.
-                    </small>
-                    <small class="d-block mt-2 fw-semibold" style="color: var(--erp-text-secondary); font-size: 0.75rem;">
-                        Dios es mi socio
-                    </small>
-                    <small class="d-block mt-1 fst-italic" style="color: var(--erp-text-muted); font-size: 0.72rem;">
-                        «Mira que te mando que te esfuerces y seas valiente; no temas ni desmayes, porque Jehová tu Dios estará contigo en dondequiera que vayas.» — Josué 1:9
+                        © 2026 Dodo · Desarrollado por Soyuz S.A.
                     </small>
                 </div>
 
             </div>
-        </div>
-
-        <!-- LADO DERECHO: PRESENTACIÓN E IMAGEN DE FARMACIA -->
-        <div class="col-lg-6 d-flex align-items-center justify-content-center p-4 p-md-5"
-            style="background-color: var(--erp-shell-bg); border-left: 1px solid var(--erp-shell-border);">
-
-            <div class="w-100 text-white" style="max-width: 520px;">
-
-                <div class="overflow-hidden mb-4"
-                    style="border-radius: var(--erp-radius); border: 1px solid var(--erp-shell-border); max-height: 270px;">
-
-                    <img src="/media/login/images.jpeg" alt="Farmacia" class="w-100 h-100 d-block"
-                        style="object-fit: cover;">
-
-                </div>
-
-                <span class="dodo-brand-sub d-inline-block mb-3">
-                    GESTIÓN FARMACÉUTICA INTEGRAL
-                </span>
-
-                <h2 class="h3 fw-semibold mb-2" style="color: var(--erp-text-shell);">
-                    Operación precisa en cada mostrador y sucursal
-                </h2>
-
-                <p class="mb-4" style="color: var(--erp-text-shell-muted); font-size: 0.875rem;">
-                    Centraliza el catálogo de medicamentos, control de stock, facturación y reportes
-                    diarios bajo una interfaz clara y de respuesta rápida.
-                </p>
-
-                <div class="row g-2 mb-3">
-                    <div class="col-sm-6">
-                        <div class="p-3 h-100"
-                            style="background-color: var(--erp-shell-hover); border: 1px solid var(--erp-shell-border); border-radius: var(--erp-radius);">
-                            <div class="fw-semibold mb-1" style="color: var(--erp-text-shell); font-size: 0.8125rem;">
-                                Inventario y lotes
-                            </div>
-                            <div style="color: var(--erp-text-shell-muted); font-size: 0.75rem;">
-                                Trazabilidad de existencias y alertas operativas por sucursal.
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-sm-6">
-                        <div class="p-3 h-100"
-                            style="background-color: var(--erp-shell-hover); border: 1px solid var(--erp-shell-border); border-radius: var(--erp-radius);">
-                            <div class="fw-semibold mb-1" style="color: var(--erp-text-shell); font-size: 0.8125rem;">
-                                Caja y ventas
-                            </div>
-                            <div style="color: var(--erp-text-shell-muted); font-size: 0.75rem;">
-                                Flujo ágil en mostrador con registro auditable de operaciones.
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- VERSÍCULO DE EXALTACIÓN Y CONFIANZA -->
-                <div class="p-3"
-                    style="background-color: var(--erp-shell-hover); border: 1px solid var(--erp-shell-border); border-radius: var(--erp-radius);">
-                    <div class="fst-italic mb-1" style="color: var(--erp-text-shell); font-size: 0.8rem;">
-                        «Pon en manos del Señor todas tus obras, y tus proyectos se cumplirán.»
-                    </div>
-                    <div class="fw-semibold" style="color: var(--erp-text-shell-muted); font-size: 0.75rem;">
-                        Proverbios 16:3 · A Dios sea toda la gloria
-                    </div>
-                </div>
-
-            </div>
-
         </div>
 
     </div>

@@ -1,3 +1,4 @@
+
 {% extends 'master.html' %}
 
 {% block title %}
@@ -7,95 +8,57 @@ Punto de Venta | Dodo
 {% block content %}
 
 <style>
-    :root {
-        --erp-shell-bg: #1D2D3E;
-        --erp-app-bg: #F5F6F7;
-        --erp-surface: #FFFFFF;
-        --erp-surface-subtle: #F8F9FA;
-        --erp-hover-bg: #EFF2F5;
-        --erp-border: #D9DEE3;
-        --erp-border-strong: #B8C2CC;
-        --erp-input-border: #CBD5E1;
-        --erp-text-primary: #111827;
-        --erp-text-secondary: #4B5563;
-        --erp-text-muted: #6B7280;
-        --erp-primary: #0A6ED1;
-        --erp-primary-hover: #0854A0;
-        --erp-primary-tint: rgba(10, 110, 209, 0.08);
-        --erp-success-text: #107E3E;
-        --erp-success-bg: #EBF5F0;
-        --erp-success-border: #B7DFC9;
-        --erp-radius: 4px;
-        --erp-radius-sm: 3px;
+    .dodo-pos-page {
+        --dodo-nav-blue: rgb(7, 63, 148);
+        --dodo-nav-blue-hover: rgb(5, 48, 115);
+        --dodo-nav-blue-soft: rgba(7, 63, 148, 0.08);
+        --dodo-soft-bg: #F3F5F8;
+        --dodo-soft-surface: #F9FAFC;
+        --dodo-soft-header: #EEF2F6;
+        --dodo-soft-border: #DCE2EA;
+        --dodo-border-strong: #C4CDD8;
+        --dodo-text-primary: #111827;
+        --dodo-text-secondary: #4B5563;
+        --dodo-text-muted: #6B7280;
+        --dodo-success-text: #107E3E;
+        --dodo-success-bg: #EBF5F0;
+        --dodo-success-border: #B7DFC9;
+        --dodo-btn-green: #107E3E;
+        --dodo-btn-green-hover: #0C6330;
+        --dodo-btn-red: #C62828;
+        --dodo-btn-red-hover: #9E1E1E;
+        --dodo-radius: 4px;
+        --dodo-radius-sm: 3px;
+        background-color: var(--dodo-soft-bg);
+        color: var(--dodo-text-primary);
+        padding: 0.75rem 1.25rem 0.85rem;
+        min-height: calc(100vh - 48px);
+        box-sizing: border-box;
     }
 
-    body {
-        background-color: var(--erp-app-bg);
-        color: var(--erp-text-primary);
-    }
-
-    .dodo-pos-wrapper {
-        padding: 0.85rem 1.5rem 1.25rem;
-    }
-
-    /* Cabecera obligatoria con botón Volver */
-    .dodo-page-header {
+    .dodo-pos-header {
         display: flex;
         flex-wrap: wrap;
         align-items: center;
         justify-content: space-between;
         gap: 0.75rem;
-        padding-bottom: 0.75rem;
-        margin-bottom: 0.9rem;
-        border-bottom: 1px solid var(--erp-border);
+        padding-bottom: 0.6rem;
+        margin-bottom: 0.75rem;
+        border-bottom: 1px solid var(--dodo-soft-border);
     }
 
-    .dodo-page-header-left {
-        display: flex;
-        align-items: center;
-        gap: 0.75rem;
-    }
-
-    .dodo-header-sep {
-        width: 1px;
-        height: 28px;
-        background-color: var(--erp-border);
-    }
-
-    .dodo-page-title {
-        font-size: 1.2rem;
-        font-weight: 600;
-        color: var(--erp-text-primary);
-        letter-spacing: -0.01em;
+    .dodo-pos-title {
+        font-size: 1.15rem;
+        font-weight: 700;
+        color: var(--dodo-text-primary);
         margin: 0;
+        line-height: 1.2;
     }
 
-    .dodo-page-subtitle {
-        font-size: 0.8125rem;
-        color: var(--erp-text-muted);
-        margin: 0;
-    }
-
-    .dodo-btn-back {
-        background-color: var(--erp-surface);
-        border: 1px solid var(--erp-input-border);
-        color: var(--erp-text-secondary);
-        font-size: 0.8125rem;
-        font-weight: 500;
-        border-radius: var(--erp-radius);
-        padding: 0.38rem 0.7rem;
-        display: inline-flex;
-        align-items: center;
-        gap: 0.35rem;
-        text-decoration: none;
-        transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-    }
-
-    .dodo-btn-back:hover,
-    .dodo-btn-back:focus-visible {
-        background-color: var(--erp-hover-bg);
-        border-color: #94A3B8;
-        color: var(--erp-text-primary);
+    .dodo-pos-subtitle {
+        font-size: 0.78rem;
+        color: var(--dodo-text-muted);
+        margin: 0.15rem 0 0;
     }
 
     .dodo-status-badge {
@@ -105,18 +68,18 @@ Punto de Venta | Dodo
         font-size: 0.75rem;
         font-weight: 600;
         padding: 0.25rem 0.6rem;
-        border-radius: var(--erp-radius-sm);
-        color: var(--erp-success-text);
-        background-color: var(--erp-success-bg);
-        border: 1px solid var(--erp-success-border);
+        border-radius: var(--dodo-radius-sm);
+        color: var(--dodo-success-text);
+        background-color: var(--dodo-success-bg);
+        border: 1px solid var(--dodo-success-border);
     }
 
-    /* Contenedor principal POS */
+    /* Contenedor principal ajustado para ver todo sin scroll innecesario */
     .pos-container {
-        height: calc(100vh - 185px);
-        min-height: 540px;
+        height: calc(100vh - 135px);
+        min-height: 460px;
         display: flex;
-        gap: 1rem;
+        gap: 0.9rem;
     }
 
     .pos-products {
@@ -124,44 +87,47 @@ Punto de Venta | Dodo
         min-width: 0;
         display: flex;
         flex-direction: column;
+        overflow: hidden;
     }
 
     .pos-header {
-        background: var(--erp-surface);
-        border: 1px solid var(--erp-border);
-        border-radius: var(--erp-radius);
-        padding: 0.85rem 1rem;
-        margin-bottom: 0.85rem;
+        background: var(--dodo-soft-surface);
+        border: 1px solid var(--dodo-soft-border);
+        border-radius: var(--dodo-radius);
+        padding: 0.7rem 0.85rem;
+        margin-bottom: 0.7rem;
+        flex-shrink: 0;
     }
 
     .pos-search {
-        background: var(--erp-surface);
-        border: 1px solid var(--erp-input-border);
-        border-radius: var(--erp-radius);
-        padding: 0.5rem 0.75rem;
+        background: #F3F5F8;
+        border: 1px solid var(--dodo-soft-border);
+        border-radius: var(--dodo-radius);
+        padding: 0.45rem 0.75rem;
         font-size: 0.8125rem;
-        color: var(--erp-text-primary);
+        color: var(--dodo-text-primary);
     }
 
     .pos-search:focus {
-        border-color: var(--erp-primary);
-        box-shadow: 0 0 0 2px rgba(10, 110, 209, 0.15);
+        background: var(--dodo-soft-surface);
+        border-color: var(--dodo-nav-blue);
+        box-shadow: 0 0 0 2px rgba(7, 63, 148, 0.14);
     }
 
     .pos-categories {
         display: flex;
-        gap: 0.45rem;
+        gap: 0.4rem;
         overflow-x: auto;
-        margin-top: 0.75rem;
+        margin-top: 0.6rem;
         padding-bottom: 2px;
     }
 
     .category-btn {
-        border: 1px solid var(--erp-input-border);
-        background: var(--erp-surface);
-        color: var(--erp-text-secondary);
-        padding: 0.32rem 0.75rem;
-        border-radius: var(--erp-radius);
+        border: 1px solid var(--dodo-soft-border);
+        background: #F3F5F8;
+        color: var(--dodo-text-secondary);
+        padding: 0.28rem 0.7rem;
+        border-radius: var(--dodo-radius);
         white-space: nowrap;
         font-size: 0.75rem;
         font-weight: 600;
@@ -170,29 +136,32 @@ Punto de Venta | Dodo
     }
 
     .category-btn:hover {
-        background: var(--erp-hover-bg);
-        color: var(--erp-text-primary);
-        border-color: var(--erp-border-strong);
+        background: var(--dodo-soft-header);
+        color: var(--dodo-text-primary);
+        border-color: var(--dodo-border-strong);
     }
 
     .category-btn.active {
-        background: var(--erp-primary);
+        background: var(--dodo-nav-blue);
         color: #FFFFFF;
-        border-color: var(--erp-primary);
+        border-color: var(--dodo-nav-blue);
     }
 
     .products-grid {
+        flex: 1;
+        min-height: 0;
         display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-        gap: 0.75rem;
+        grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+        gap: 0.65rem;
         overflow-y: auto;
         padding-right: 4px;
+        align-content: start;
     }
 
     .product-card {
-        background: var(--erp-surface);
-        border: 1px solid var(--erp-border);
-        border-radius: var(--erp-radius);
+        background: var(--dodo-soft-surface);
+        border: 1px solid var(--dodo-soft-border);
+        border-radius: var(--dodo-radius);
         overflow: hidden;
         cursor: pointer;
         display: flex;
@@ -201,30 +170,24 @@ Punto de Venta | Dodo
     }
 
     .product-card:hover {
-        background: var(--erp-surface-subtle);
-        border-color: var(--erp-primary);
+        background: var(--dodo-soft-header);
+        border-color: var(--dodo-nav-blue);
     }
 
     .product-image {
-        height: 86px;
+        height: 68px;
         display: flex;
         align-items: center;
         justify-content: center;
-        background: var(--erp-surface-subtle);
-        border-bottom: 1px solid var(--erp-border);
-        color: var(--erp-primary);
-        font-size: 1.75rem;
+        background: var(--dodo-soft-header);
+        border-bottom: 1px solid var(--dodo-soft-border);
+        color: var(--dodo-nav-blue);
+        font-size: 1.45rem;
         overflow: hidden;
     }
 
-    .product-image img {
-        max-height: 100%;
-        max-width: 100%;
-        object-fit: cover;
-    }
-
     .product-info {
-        padding: 0.65rem 0.75rem;
+        padding: 0.55rem 0.65rem;
         display: flex;
         flex-direction: column;
         justify-content: space-between;
@@ -232,64 +195,72 @@ Punto de Venta | Dodo
     }
 
     .product-name {
-        font-size: 0.8125rem;
+        font-size: 0.8rem;
         font-weight: 600;
-        color: var(--erp-text-primary);
-        line-height: 1.3;
-        min-height: 32px;
+        color: var(--dodo-text-primary);
+        line-height: 1.25;
     }
 
     .product-price {
-        color: var(--erp-text-primary);
+        color: var(--dodo-nav-blue);
         font-weight: 700;
-        font-size: 0.95rem;
+        font-size: 0.9rem;
         font-variant-numeric: tabular-nums;
-        margin-top: 0.45rem;
+        margin-top: 0.35rem;
     }
 
     .product-add-hint {
-        font-size: 0.75rem;
-        color: var(--erp-primary);
+        font-size: 0.72rem;
+        color: var(--dodo-text-secondary);
         font-weight: 500;
-        margin-top: 0.25rem;
+        margin-top: 0.15rem;
     }
 
-    /* Carrito / Orden actual */
+    /* Carrito / Orden actual siempre visible de arriba a abajo */
     .pos-cart {
-        width: 380px;
-        min-width: 320px;
-        background: var(--erp-surface);
-        border: 1px solid var(--erp-border);
-        border-radius: var(--erp-radius);
+        width: 360px;
+        min-width: 310px;
+        height: 100%;
+        background: var(--dodo-soft-surface);
+        border: 1px solid var(--dodo-soft-border);
+        border-radius: var(--dodo-radius);
         display: flex;
         flex-direction: column;
+        overflow: hidden;
     }
 
     .cart-header {
-        padding: 0.85rem 1rem;
-        background: var(--erp-surface-subtle);
-        border-bottom: 1px solid var(--erp-border);
+        padding: 0.65rem 0.85rem;
+        background: var(--dodo-soft-header);
+        border-bottom: 1px solid var(--dodo-soft-border);
+        flex-shrink: 0;
+    }
+
+    .cart-header .form-control {
+        background-color: var(--dodo-soft-surface);
+        border-color: var(--dodo-soft-border);
     }
 
     .cart-count-badge {
-        background: var(--erp-primary);
+        background: var(--dodo-nav-blue);
         color: #FFFFFF;
         font-size: 0.75rem;
         font-weight: 600;
         font-variant-numeric: tabular-nums;
         padding: 0.15rem 0.5rem;
-        border-radius: var(--erp-radius-sm);
+        border-radius: var(--dodo-radius-sm);
     }
 
     .cart-items {
-        flex: 1;
+        flex: 1 1 auto;
+        min-height: 0;
         overflow-y: auto;
-        padding: 0.5rem 0.85rem;
+        padding: 0.35rem 0.8rem;
     }
 
     .cart-item {
-        padding: 0.65rem 0;
-        border-bottom: 1px solid #E5E7EB;
+        padding: 0.55rem 0;
+        border-bottom: 1px solid var(--dodo-soft-border);
     }
 
     .cart-item:last-child {
@@ -297,105 +268,143 @@ Punto de Venta | Dodo
     }
 
     .quantity-control button {
-        border: 1px solid var(--erp-input-border);
-        background: var(--erp-surface);
-        color: var(--erp-text-primary);
-        border-radius: var(--erp-radius-sm);
-        width: 26px;
-        height: 26px;
-        font-size: 0.8125rem;
+        border: 1px solid var(--dodo-soft-border);
+        background: var(--dodo-soft-surface);
+        color: var(--dodo-text-primary);
+        border-radius: var(--dodo-radius-sm);
+        width: 24px;
+        height: 24px;
+        font-size: 0.8rem;
         font-weight: 600;
         line-height: 1;
         transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
     }
 
     .quantity-control button:hover {
-        background: var(--erp-primary);
-        border-color: var(--erp-primary);
+        background: var(--dodo-nav-blue);
+        border-color: var(--dodo-nav-blue);
         color: #FFFFFF;
     }
 
     .cart-footer {
-        padding: 0.85rem 1rem;
-        background: var(--erp-surface-subtle);
-        border-top: 1px solid var(--erp-border);
+        padding: 0.65rem 0.85rem;
+        background: var(--dodo-soft-header);
+        border-top: 1px solid var(--dodo-soft-border);
+        flex-shrink: 0;
     }
 
     .total-row {
         display: flex;
         justify-content: space-between;
-        margin-bottom: 0.45rem;
-        font-size: 0.8125rem;
-        color: var(--erp-text-secondary);
+        margin-bottom: 0.25rem;
+        font-size: 0.78rem;
+        color: var(--dodo-text-secondary);
         font-variant-numeric: tabular-nums;
     }
 
     .total-final {
-        font-size: 1.25rem;
+        font-size: 1.1rem;
         font-weight: 700;
-        color: var(--erp-text-primary);
-        border-top: 1px solid var(--erp-border);
-        padding-top: 0.65rem;
-        margin-top: 0.4rem;
-        margin-bottom: 0.75rem;
+        color: var(--dodo-text-primary);
+        border-top: 1px solid var(--dodo-soft-border);
+        padding-top: 0.45rem;
+        margin-top: 0.3rem;
+        margin-bottom: 0.55rem;
     }
 
     .btn-dodo {
-        background: var(--erp-primary);
-        border: 1px solid var(--erp-primary);
+        background: var(--dodo-nav-blue);
+        border: 1px solid var(--dodo-nav-blue);
         color: #FFFFFF;
-        font-size: 0.8125rem;
+        font-size: 0.8rem;
         font-weight: 600;
-        border-radius: var(--erp-radius);
-        padding: 0.55rem 0.85rem;
+        border-radius: var(--dodo-radius);
+        padding: 0.45rem 0.75rem;
         transition: background-color 0.15s ease, border-color 0.15s ease;
     }
 
     .btn-dodo:hover:not(:disabled),
     .btn-dodo:focus-visible:not(:disabled) {
-        background: var(--erp-primary-hover);
-        border-color: var(--erp-primary-hover);
+        background: var(--dodo-nav-blue-hover);
+        border-color: var(--dodo-nav-blue-hover);
+        color: #FFFFFF;
+    }
+
+    .btn-dodo-cobrar {
+        background: var(--dodo-btn-green);
+        border: 1px solid var(--dodo-btn-green);
+        color: #FFFFFF;
+        font-size: 0.8rem;
+        font-weight: 600;
+        border-radius: var(--dodo-radius);
+        padding: 0.45rem 0.75rem;
+        transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn-dodo-cobrar:hover:not(:disabled),
+    .btn-dodo-cobrar:focus-visible:not(:disabled) {
+        background: var(--dodo-btn-green-hover);
+        border-color: var(--dodo-btn-green-hover);
+        color: #FFFFFF;
+    }
+
+    .btn-dodo-cancelar {
+        background: var(--dodo-btn-red);
+        border: 1px solid var(--dodo-btn-red);
+        color: #FFFFFF;
+        font-size: 0.8rem;
+        font-weight: 600;
+        border-radius: var(--dodo-radius);
+        padding: 0.4rem 0.75rem;
+        transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-dodo-cancelar:hover,
+    .btn-dodo-cancelar:focus-visible {
+        background: var(--dodo-btn-red-hover);
+        border-color: var(--dodo-btn-red-hover);
         color: #FFFFFF;
     }
 
     .btn-dodo-secondary {
-        background: var(--erp-surface);
-        border: 1px solid var(--erp-input-border);
-        color: var(--erp-text-secondary);
-        font-size: 0.8125rem;
+        background: var(--dodo-soft-surface);
+        border: 1px solid var(--dodo-soft-border);
+        color: var(--dodo-text-secondary);
+        font-size: 0.8rem;
         font-weight: 500;
-        border-radius: var(--erp-radius);
-        padding: 0.45rem 0.85rem;
+        border-radius: var(--dodo-radius);
+        padding: 0.4rem 0.75rem;
         transition: background-color 0.15s ease, color 0.15s ease;
     }
 
     .btn-dodo-secondary:hover {
-        background: var(--erp-hover-bg);
-        color: var(--erp-text-primary);
+        background: var(--dodo-soft-bg);
+        color: var(--dodo-text-primary);
     }
 
     .empty-cart {
         text-align: center;
-        padding: 3rem 0.75rem;
-        color: var(--erp-text-muted);
+        padding: 1.25rem 0.5rem;
+        color: var(--dodo-text-muted);
     }
 
-    /* Modal sobrio */
     .modal-content {
-        border: 1px solid var(--erp-border);
-        border-radius: var(--erp-radius);
+        background-color: var(--dodo-soft-surface);
+        border: 1px solid var(--dodo-soft-border);
+        border-radius: var(--dodo-radius);
     }
 
     .dodo-modal-header {
-        background: var(--erp-shell-bg);
+        background: var(--dodo-nav-blue);
         color: #FFFFFF;
-        border-bottom: 1px solid #2B3F54;
+        border-bottom: 1px solid var(--dodo-nav-blue-hover);
         padding: 0.75rem 1rem;
     }
 
-    @media (max-width: 800px) {
-        .dodo-pos-wrapper {
-            padding: 0.75rem 1rem 1rem;
+    @media (max-width: 900px) {
+        .dodo-pos-page {
+            padding: 0.7rem 0.9rem 1rem;
+            min-height: auto;
         }
 
         .pos-container {
@@ -404,35 +413,31 @@ Punto de Venta | Dodo
         }
 
         .pos-products {
-            min-height: 480px;
+            min-height: 320px;
+            overflow: visible;
         }
 
         .pos-cart {
             width: 100%;
-            min-height: 420px;
+            min-width: 0;
+            height: auto;
+            overflow: visible;
         }
+    }
+    .dodo-pos-page .btn-dodo-cobrar:hover:not(:disabled),
+    .dodo-pos-page .btn-dodo-cobrar:focus-visible:not(:disabled) {
+        background-color: #07cc59 !important;
+        color: #062814 !important;
     }
 </style>
 
-<div class="dodo-pos-wrapper">
+<div class="dodo-pos-page">
 
-    <!-- ENCABEZADO OBLIGATORIO CON BOTÓN VOLVER -->
-    <div class="dodo-page-header">
-        <div class="dodo-page-header-left">
-            <a href=""
-               class="dodo-btn-back"
-               title="Volver a Aplicaciones"
-               aria-label="Volver a Aplicaciones">
-                <i class="bi bi-arrow-left"></i>
-                <span>Volver</span>
-            </a>
-
-            <div class="dodo-header-sep d-none d-sm-block"></div>
-
-            <div>
-                <h1 class="dodo-page-title">Punto de Venta</h1>
-                <p class="dodo-page-subtitle">Terminal de dispensación y facturación en mostrador</p>
-            </div>
+    <!-- ENCABEZADO SIN BOTÓN VOLVER -->
+    <div class="dodo-pos-header">
+        <div>
+            <h1 class="dodo-pos-title">Punto de Venta</h1>
+            <p class="dodo-pos-subtitle">Terminal de dispensación y facturación en mostrador</p>
         </div>
 
         <span class="dodo-status-badge">
@@ -478,12 +483,13 @@ Punto de Venta | Dodo
             <div class="products-grid" id="productsGrid">
 
                 {% for producto in productos %}
+                {% with nombre_prod=producto.nombre_prodcuto|default:producto.nombre_producto precio_prod=producto.precio_venta|default:producto.pastillas_por_caja|default:0 %}
 
                 <div class="product-card"
-                     data-name="{{ producto.nombre_prodcuto|default:producto.nombre_producto|lower }}"
+                     data-name="{{ nombre_prod|lower }}"
                      data-category="{{ producto.categoria|default:'otros'|lower }}"
                      data-id="{{ producto.id }}"
-                     data-price="{{ producto.precio_venta|default:producto.pastillas_por_caja }}">
+                     data-price="{{ precio_prod }}">
 
                     <div class="product-image">
                         <i class="bi bi-capsule"></i>
@@ -492,10 +498,12 @@ Punto de Venta | Dodo
                     <div class="product-info">
 
                         <div class="product-name">
+                            {{ nombre_prod }}
                         </div>
 
                         <div>
                             <div class="product-price">
+                                ${{ precio_prod|floatformat:2 }}
                             </div>
 
                             <div class="product-add-hint">
@@ -508,9 +516,10 @@ Punto de Venta | Dodo
 
                 </div>
 
+                {% endwith %}
                 {% empty %}
 
-                <div class="text-center p-5" style="grid-column: 1 / -1; color: var(--erp-text-muted);">
+                <div class="text-center p-4" style="grid-column: 1 / -1; color: var(--dodo-text-muted);">
                     <i class="bi bi-box-seam fs-2 d-block mb-2"></i>
                     <span>No hay productos registrados.</span>
                 </div>
@@ -528,8 +537,8 @@ Punto de Venta | Dodo
 
                 <div class="d-flex justify-content-between align-items-center">
 
-                    <h6 class="fw-bold mb-0" style="font-size: 0.875rem; color: var(--erp-text-primary);">
-                        <i class="bi bi-cart3 me-1" style="color: var(--erp-primary);"></i>
+                    <h6 class="fw-bold mb-0" style="font-size: 0.85rem; color: var(--dodo-text-primary);">
+                        <i class="bi bi-cart3 me-1" style="color: var(--dodo-nav-blue);"></i>
                         Orden actual
                     </h6>
 
@@ -539,7 +548,7 @@ Punto de Venta | Dodo
 
                 <div class="mt-2">
 
-                    <label class="form-label" style="font-size: 0.75rem; font-weight: 600; color: var(--erp-text-secondary);">
+                    <label class="form-label mb-1" style="font-size: 0.72rem; font-weight: 600; color: var(--dodo-text-secondary);">
                         Cliente / Cédula o RUC
                     </label>
 
@@ -551,8 +560,9 @@ Punto de Venta | Dodo
 
                         <button class="btn dodo-btn-secondary"
                                 type="button"
-                                title="Registrar cliente">
-                            <i class="bi bi-person-plus"></i>
+                                title="Registrar cliente"
+                                style="background-color:rgb(7, 63, 148);">
+                            <i class="bi bi-person-plus" style="color: #FFFFFF; font-weight: bold;"></i>
                         </button>
                     </div>
 
@@ -564,13 +574,13 @@ Punto de Venta | Dodo
 
                 <div class="empty-cart" id="emptyCart">
 
-                    <i class="bi bi-cart-x fs-2"></i>
+                    <i class="bi bi-cart-x fs-4"></i>
 
-                    <p class="mt-2 mb-1 fw-semibold" style="font-size: 0.875rem; color: var(--erp-text-secondary);">
+                    <p class="mt-1 mb-0 fw-semibold" style="font-size: 0.82rem; color: var(--dodo-text-secondary);">
                         Carrito vacío
                     </p>
 
-                    <small style="font-size: 0.75rem;">
+                    <small style="font-size: 0.72rem;">
                         Selecciona productos para comenzar una venta.
                     </small>
 
@@ -595,18 +605,16 @@ Punto de Venta | Dodo
                     <span id="total">$0.00</span>
                 </div>
 
-                <button type="button"
-                        class="btn btn-dodo w-100"
-                        id="btnCobrar"
-                        disabled>
+              <button type="button" class="btn btn-dodo-cobrar w-100" id="btnCobrar" disabled
+                style="background-color: #09eb67; color: #062814; border: none;">
+            
+                <i class="bi bi-cash-stack me-1"></i>
+                Cobrar
 
-                    <i class="bi bi-cash-stack me-1"></i>
-                    Cobrar
-
-                </button>
+              </button>
 
                 <button type="button"
-                        class="btn btn-dodo-secondary w-100 mt-2"
+                        class="btn btn-dodo-cancelar w-100 mt-1"
                         id="btnLimpiar">
 
                     <i class="bi bi-trash me-1"></i>
@@ -644,16 +652,16 @@ Punto de Venta | Dodo
 
             <div class="modal-body p-4">
 
-                <div class="text-center mb-3 pb-3 border-bottom" style="border-color: var(--erp-border) !important;">
+                <div class="text-center mb-3 pb-3 border-bottom" style="border-color: var(--dodo-soft-border) !important;">
 
                     <small class="text-muted d-block">Total a pagar</small>
 
-                    <h2 class="fw-bold mb-0 erp-tabular" style="color: var(--erp-primary);"
+                    <h2 class="fw-bold mb-0 erp-tabular" style="color: var(--dodo-nav-blue);"
                         id="modalTotal">$0.00</h2>
 
                 </div>
 
-                <label class="form-label" style="font-size: 0.75rem; font-weight: 600; color: var(--erp-text-secondary);">
+                <label class="form-label" style="font-size: 0.75rem; font-weight: 600; color: var(--dodo-text-secondary);">
                     Método de pago
                 </label>
 
@@ -665,7 +673,7 @@ Punto de Venta | Dodo
 
                 </select>
 
-                <label class="form-label" style="font-size: 0.75rem; font-weight: 600; color: var(--erp-text-secondary);">
+                <label class="form-label" style="font-size: 0.75rem; font-weight: 600; color: var(--dodo-text-secondary);">
                     Monto recibido
                 </label>
 
@@ -676,11 +684,11 @@ Punto de Venta | Dodo
                        step="0.01"
                        placeholder="0.00">
 
-                <div class="d-flex justify-content-between align-items-center mt-3 pt-2 border-top" style="border-color: var(--erp-border) !important;">
+                <div class="d-flex justify-content-between align-items-center mt-3 pt-2 border-top" style="border-color: var(--dodo-soft-border) !important;">
 
                     <span class="text-muted" style="font-size: 0.8125rem;">Cambio</span>
 
-                    <strong class="fs-6 erp-tabular" id="cambio" style="color: var(--erp-success-text);">
+                    <strong class="fs-6 erp-tabular" id="cambio" style="color: var(--dodo-success-text);">
                         $0.00
                     </strong>
 
@@ -688,14 +696,14 @@ Punto de Venta | Dodo
 
             </div>
 
-            <div class="modal-footer" style="background: var(--erp-surface-subtle); border-top: 1px solid var(--erp-border);">
+            <div class="modal-footer" style="background: var(--dodo-soft-header); border-top: 1px solid var(--dodo-soft-border);">
 
                 <button type="button" class="btn btn-dodo-secondary"
                         data-bs-dismiss="modal">
                     Volver
                 </button>
 
-                <button type="button" class="btn btn-dodo"
+                <button type="button" class="btn btn-dodo-cobrar"
                         id="btnConfirmar">
                     Confirmar pago
                 </button>
@@ -715,8 +723,6 @@ Punto de Venta | Dodo
     const formato = valor => '$' + valor.toFixed(2);
 
     const productos = document.querySelectorAll('.product-card');
-
-    // AGREGAR PRODUCTOS
 
     productos.forEach(producto => {
 
@@ -747,9 +753,6 @@ Punto de Venta | Dodo
 
     });
 
-
-    // MOSTRAR CARRITO
-
     function actualizarCarrito() {
 
         const contenedor = document.getElementById('cartItems');
@@ -762,9 +765,9 @@ Punto de Venta | Dodo
 
             contenedor.innerHTML = `
                 <div class="empty-cart">
-                    <i class="bi bi-cart-x fs-2"></i>
-                    <p class="mt-2 mb-1 fw-semibold" style="font-size: 0.875rem; color: var(--erp-text-secondary);">Carrito vacío</p>
-                    <small style="font-size: 0.75rem;">Selecciona productos para comenzar una venta.</small>
+                    <i class="bi bi-cart-x fs-4"></i>
+                    <p class="mt-1 mb-0 fw-semibold" style="font-size: 0.82rem; color: var(--dodo-text-secondary);">Carrito vacío</p>
+                    <small style="font-size: 0.72rem;">Selecciona productos para comenzar una venta.</small>
                 </div>
             `;
 
@@ -833,7 +836,6 @@ Punto de Venta | Dodo
             (suma, p) => suma + p.precio * p.cantidad, 0
         );
 
-        // IVA ilustrativo del 15%; conectar con la configuración tributaria.
         const iva = subtotal * 0.15;
 
         const total = subtotal + iva;
@@ -848,9 +850,6 @@ Punto de Venta | Dodo
 
     }
 
-
-    // MODIFICAR CANTIDADES
-
     function cambiarCantidad(index, cantidad) {
 
         carrito[index].cantidad += cantidad;
@@ -863,9 +862,6 @@ Punto de Venta | Dodo
 
     }
 
-
-    // ELIMINAR PRODUCTO
-
     function eliminarProducto(index) {
 
         carrito.splice(index, 1);
@@ -873,9 +869,6 @@ Punto de Venta | Dodo
         actualizarCarrito();
 
     }
-
-
-    // BUSCADOR
 
     document.getElementById('buscarProducto')
         .addEventListener('input', function() {
@@ -892,9 +885,6 @@ Punto de Venta | Dodo
             });
 
         });
-
-
-    // CATEGORÍAS
 
     document.querySelectorAll('.category-btn').forEach(boton => {
 
@@ -921,9 +911,6 @@ Punto de Venta | Dodo
 
     });
 
-
-    // LIMPIAR ORDEN
-
     document.getElementById('btnLimpiar')
         .addEventListener('click', function() {
 
@@ -932,9 +919,6 @@ Punto de Venta | Dodo
             actualizarCarrito();
 
         });
-
-
-    // ABRIR MODAL DE COBRO
 
     const modalElemento = document.getElementById('modalCobro');
 
@@ -956,9 +940,6 @@ Punto de Venta | Dodo
 
         });
 
-
-    // CALCULAR CAMBIO
-
     document.getElementById('montoRecibido')
         .addEventListener('input', function() {
 
@@ -973,9 +954,6 @@ Punto de Venta | Dodo
                 formato(Math.max(0, recibido - total));
 
         });
-
-
-    // CONFIRMAR PAGO (INTERFAZ)
 
     document.getElementById('btnConfirmar')
         .addEventListener('click', function() {

@@ -1,3 +1,4 @@
+
 {% extends 'master.html' %}
 
 {% block title %}
@@ -6,21 +7,85 @@ Inventario | Dodo
 
 {% block content %}
 
-<div class="container-fluid px-4 py-3">
+<style>
+    .dodo-inv-page {
+        --dodo-nav-blue: rgb(7, 63, 148);
+        --dodo-nav-blue-hover: rgb(5, 48, 115);
+        --dodo-nav-blue-soft: rgba(7, 63, 148, 0.08);
+        --dodo-soft-bg: #F3F5F8;
+        --dodo-soft-surface: #F9FAFC;
+        --dodo-soft-header: #EEF2F6;
+        --dodo-soft-border: #DCE2EA;
+        background-color: var(--dodo-soft-bg);
+        min-height: 100%;
+    }
 
-    <!-- ENCABEZADO OBLIGATORIO CON BOTÓN VOLVER -->
+    .dodo-inv-page .dodo-panel,
+    .dodo-inv-page .dodo-kpi-card {
+        background-color: var(--dodo-soft-surface);
+        border-color: var(--dodo-soft-border);
+    }
+
+    .dodo-inv-page .dodo-inv-header-bar {
+        background-color: var(--dodo-soft-header);
+        border-bottom: 1px solid var(--dodo-soft-border);
+    }
+
+    .dodo-inv-page .dodo-inv-filter-box,
+    .dodo-inv-page .dodo-table-wrap {
+        background-color: var(--dodo-soft-surface);
+    }
+
+    .dodo-inv-page .dodo-table {
+        --bs-table-bg: transparent;
+        --bs-table-hover-bg: #EEF2F6;
+    }
+
+    .dodo-inv-page .form-control,
+    .dodo-inv-page .form-select,
+    .dodo-inv-page .input-group-text {
+        background-color: #F4F6F9 !important;
+        border-color: var(--dodo-soft-border) !important;
+    }
+
+    .dodo-inv-page .btn {
+        background-color: var(--dodo-nav-blue);
+        border-color: var(--dodo-nav-blue);
+        color: #FFFFFF;
+    }
+
+    .dodo-inv-page .btn:hover,
+    .dodo-inv-page .btn:focus-visible {
+        background-color: var(--dodo-nav-blue-hover);
+        border-color: var(--dodo-nav-blue-hover);
+        color: #FFFFFF;
+    }
+
+    .dodo-inv-page .dodo-btn-secondary {
+        background-color: #E9EDF2;
+        border-color: #CBD5E1;
+        color: #1E293B;
+    }
+
+    .dodo-inv-page .dodo-btn-secondary:hover,
+    .dodo-inv-page .dodo-btn-secondary:focus-visible {
+        background-color: #DCE2EA;
+        border-color: #94A3B8;
+        color: #0F172A;
+    }
+
+    .dodo-inv-page .dodo-kpi-icon--blue {
+        background-color: var(--dodo-nav-blue-soft);
+        border-color: rgba(7, 63, 148, 0.2);
+        color: var(--dodo-nav-blue);
+    }
+</style>
+
+<div class="container-fluid px-4 py-3 dodo-inv-page">
+
+    <!-- ENCABEZADO SIN BOTÓN VOLVER -->
     <div class="dodo-page-header">
         <div class="dodo-page-header-left">
-            <a href=""
-               class="dodo-btn-back"
-               title="Volver a Aplicaciones"
-               aria-label="Volver a Aplicaciones">
-                <i class="bi bi-arrow-left"></i>
-                <span>Volver</span>
-            </a>
-
-            <div class="dodo-header-sep d-none d-sm-block"></div>
-
             <div>
                 <h1 class="dodo-page-title">Inventario</h1>
                 <p class="dodo-page-subtitle">
@@ -46,16 +111,16 @@ Inventario | Dodo
     <div class="row g-3 mb-4">
 
         <div class="col-12 col-sm-6 col-xl-3">
-            <div class="card dodo-kpi-card dodo-kpi-card--accent h-100">
+            <div class="card dodo-kpi-card dodo-kpi-card--accent h-100" style="border-top-color: var(--dodo-nav-blue);">
                 <div class="card-body p-3">
                     <div class="d-flex justify-content-between align-items-center">
                         <div>
                             <div class="dodo-kpi-label mb-1">Unidades en inventario</div>
-                            <div class="dodo-kpi-value">
+                            <div class="dodo-kpi-value" style="color: var(--dodo-nav-blue);">
                                 {{ total_unidades|default:0 }}
                             </div>
                         </div>
-                        <div class="dodo-kpi-icon" style="color: var(--erp-primary);">
+                        <div class="dodo-kpi-icon dodo-kpi-icon--blue">
                             <i class="bi bi-box-seam"></i>
                         </div>
                     </div>
@@ -144,7 +209,7 @@ Inventario | Dodo
         <div class="col-12 col-md-6">
             <div class="dodo-panel p-3 h-100 d-flex align-items-center justify-content-between">
                 <div class="d-flex align-items-center gap-3">
-                    <div class="dodo-kpi-icon flex-shrink-0">
+                    <div class="dodo-kpi-icon dodo-kpi-icon--blue flex-shrink-0">
                         <i class="bi bi-arrow-repeat"></i>
                     </div>
                     <div>
@@ -156,7 +221,7 @@ Inventario | Dodo
                         </div>
                     </div>
                 </div>
-                <span class="dodo-badge" style="background-color: var(--erp-surface-subtle); border-color: var(--erp-border); color: var(--erp-text-secondary);">
+                <span class="dodo-badge" style="background-color: var(--dodo-soft-header); border-color: var(--dodo-soft-border); color: var(--erp-text-secondary);">
                     Auditoría activa
                 </span>
             </div>
@@ -167,7 +232,7 @@ Inventario | Dodo
     <!-- TABLA DE EXISTENCIAS -->
     <div class="dodo-panel mb-4">
 
-        <div class="px-3 py-2 d-flex align-items-center justify-content-between" style="background-color: var(--erp-surface-subtle); border-bottom: 1px solid var(--erp-border);">
+        <div class="px-3 py-2 d-flex align-items-center justify-content-between dodo-inv-header-bar">
             <h2 class="mb-0 fw-semibold" style="font-size: 0.875rem; color: var(--erp-text-primary);">
                 Existencias actuales por lote
             </h2>
@@ -177,13 +242,13 @@ Inventario | Dodo
         </div>
 
         <!-- Barra de filtros -->
-        <div class="p-3" style="border-bottom: 1px solid var(--erp-border);">
+        <div class="p-3 dodo-inv-filter-box" style="border-bottom: 1px solid var(--dodo-soft-border);">
             <form method="GET">
                 <div class="row g-2 align-items-center">
 
                     <div class="col-12 col-lg-6">
                         <div class="input-group input-group-sm">
-                            <span class="input-group-text bg-white" style="border-color: var(--erp-input-border);">
+                            <span class="input-group-text" style="border-color: var(--dodo-soft-border);">
                                 <i class="bi bi-search text-muted"></i>
                             </span>
                             <input type="text"
@@ -225,8 +290,8 @@ Inventario | Dodo
         </div>
 
         <!-- Tabla -->
-        <div class="table-responsive">
-            <table class="table dodo-table">
+        <div class="table-responsive dodo-table-wrap">
+            <table class="table dodo-table mb-0">
                 <thead>
                     <tr>
                         <th>Producto</th>
@@ -293,7 +358,7 @@ Inventario | Dodo
             </table>
         </div>
 
-        <div class="px-3 py-2 d-flex justify-content-between align-items-center" style="background-color: var(--erp-surface-subtle); border-top: 1px solid var(--erp-border); font-size: 0.75rem; color: var(--erp-text-muted);">
+        <div class="px-3 py-2 d-flex justify-content-between align-items-center dodo-inv-header-bar" style="border-top: 1px solid var(--dodo-soft-border); border-bottom: 0; font-size: 0.75rem; color: var(--erp-text-muted);">
             <span>Control de existencias por lote y ubicación física.</span>
             <span class="erp-tabular">Total registros mostrados: {{ existencias|length }}</span>
         </div>
@@ -303,15 +368,15 @@ Inventario | Dodo
     <!-- MOVIMIENTOS RECIENTES (KÁRDEX) -->
     <div class="dodo-panel">
 
-        <div class="px-3 py-2 d-flex align-items-center justify-content-between" style="background-color: var(--erp-surface-subtle); border-bottom: 1px solid var(--erp-border);">
+        <div class="px-3 py-2 d-flex align-items-center justify-content-between dodo-inv-header-bar">
             <h2 class="mb-0 fw-semibold" style="font-size: 0.875rem; color: var(--erp-text-primary);">
                 Movimientos recientes (Kárdex)
             </h2>
             <span class="text-muted" style="font-size: 0.75rem;">Últimas transacciones</span>
         </div>
 
-        <div class="table-responsive">
-            <table class="table dodo-table">
+        <div class="table-responsive dodo-table-wrap">
+            <table class="table dodo-table mb-0">
                 <thead>
                     <tr>
                         <th>Fecha y hora</th>
