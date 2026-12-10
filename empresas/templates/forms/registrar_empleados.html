@@ -8,23 +8,17 @@ Registrar empleado | Dodo
 
 <div class="container-fluid px-4 py-3">
 
-    <!-- ENCABEZADO OBLIGATORIO CON BOTÓN VOLVER -->
+    <!-- ENCABEZADO -->
     <div class="dodo-page-header">
-
         <div class="dodo-page-header-left">
-
-
             <div class="dodo-header-sep d-none d-sm-block"></div>
-
             <div>
                 <h1 class="dodo-page-title">Registrar empleado</h1>
                 <p class="dodo-page-subtitle">
                     Registro de colaboradores y asignación de sucursales
                 </p>
             </div>
-
         </div>
-
     </div>
 
     <!-- FORMULARIO -->
@@ -33,7 +27,7 @@ Registrar empleado | Dodo
 
         <div class="dodo-panel">
 
-            <!-- CABECERA DEL FORMULARIO -->
+            <!-- CABECERA -->
             <div class="px-3 py-3"
                 style="background-color: var(--erp-surface-subtle); border-bottom: 1px solid var(--erp-border);">
 
@@ -45,16 +39,14 @@ Registrar empleado | Dodo
                 <p class="mb-0" style="font-size: 0.8125rem; color: var(--erp-text-muted);">
                     Completa los datos personales, credenciales y asignación laboral.
                 </p>
-
             </div>
 
             <div class="p-3 p-md-4">
 
+                <!-- DATOS PERSONALES -->
                 <div class="row g-3">
 
-                    <!-- NOMBRE COMPLETO -->
                     <div class="col-12">
-
                         <label for="nombre_empleado" class="form-label fw-semibold small"
                             style="color: var(--erp-text-secondary);">
                             Nombre completo <span style="color: var(--erp-primary);">*</span>
@@ -66,15 +58,12 @@ Registrar empleado | Dodo
                                 <i class="bi bi-person"></i>
                             </span>
 
-                            <input type="text" name="nombre_empleado" id="nombre_empleado" class="form-control"
-                                placeholder="Ej. Juan Pérez González" required>
+                            <input type="text" name="nombre_empleado" id="nombre_empleado"
+                                class="form-control" placeholder="Ej. Juan Pérez González" required>
                         </div>
-
                     </div>
 
-                    <!-- USUARIO -->
                     <div class="col-12 col-md-6">
-
                         <label for="username" class="form-label fw-semibold small"
                             style="color: var(--erp-text-secondary);">
                             Nombre de usuario <span style="color: var(--erp-primary);">*</span>
@@ -86,15 +75,12 @@ Registrar empleado | Dodo
                                 <i class="bi bi-at"></i>
                             </span>
 
-                            <input type="text" name="username" id="username" class="form-control"
-                                placeholder="juanperez" required>
+                            <input type="text" name="username" id="username"
+                                class="form-control" placeholder="juanperez" required>
                         </div>
-
                     </div>
 
-                    <!-- CORREO -->
                     <div class="col-12 col-md-6">
-
                         <label for="correo" class="form-label fw-semibold small"
                             style="color: var(--erp-text-secondary);">
                             Correo electrónico <span style="color: var(--erp-primary);">*</span>
@@ -106,15 +92,12 @@ Registrar empleado | Dodo
                                 <i class="bi bi-envelope"></i>
                             </span>
 
-                            <input type="email" name="correo" id="correo" class="form-control"
-                                placeholder="correo@empresa.com" required>
+                            <input type="email" name="correo" id="correo"
+                                class="form-control" placeholder="correo@empresa.com" required>
                         </div>
-
                     </div>
 
-                    <!-- CONTRASEÑA -->
                     <div class="col-12">
-
                         <label for="password" class="form-label fw-semibold small"
                             style="color: var(--erp-text-secondary);">
                             Contraseña <span style="color: var(--erp-primary);">*</span>
@@ -126,10 +109,9 @@ Registrar empleado | Dodo
                                 <i class="bi bi-lock"></i>
                             </span>
 
-                            <input type="password" name="password" id="password" class="form-control"
-                                placeholder="••••••••" required>
+                            <input type="password" name="password" id="password"
+                                class="form-control" placeholder="••••••••" required>
                         </div>
-
                     </div>
 
                 </div>
@@ -139,41 +121,52 @@ Registrar empleado | Dodo
 
                 <!-- INFORMACIÓN LABORAL -->
                 <div class="mb-3">
-
                     <h2 class="mb-1 fw-semibold" style="font-size: 0.875rem; color: var(--erp-text-primary);">
                         <i class="bi bi-briefcase me-2" style="color: var(--erp-primary);"></i>
                         Información laboral
                     </h2>
 
                     <p class="mb-0" style="font-size: 0.8125rem; color: var(--erp-text-muted);">
-                        Define el cargo, salario y sucursal del colaborador.
+                        Define el rol del sistema, cargo laboral y condiciones de trabajo.
                     </p>
-
                 </div>
 
                 <div class="row g-3">
 
                     <!-- ROL -->
                     <div class="col-12 col-md-6">
-
-                        <label for="rol" class="form-label fw-semibold small" style="color: var(--erp-text-secondary);">
-                            Rol <span style="color: var(--erp-primary);">*</span>
+                        <label for="rol" class="form-label fw-semibold small"
+                            style="color: var(--erp-text-secondary);">
+                            Rol del sistema <span style="color: var(--erp-primary);">*</span>
                         </label>
 
                         <select name="rol" id="rol" class="form-select" required>
+                            <option value="" disabled selected>Seleccione un rol</option>
 
                             {% for rol in roles %}
-
-                            <option value="ADM">{{rol}}</option>
+                                <option value="{{ rol.id }}">{{ rol.rol_nombre }}</option>
                             {% endfor %}
-
-
                         </select>
-
                     </div>
+
+                    <!-- PUESTO LABORAL -->
+                    <div class="col-12 col-md-6">
+                        <label for="cargo" class="form-label fw-semibold small"
+                            style="color: var(--erp-text-secondary);">
+                            Cargo laboral <span style="color: var(--erp-primary);">*</span>
+                        </label>
+
+                        <select name="cargo" id="cargo" class="form-select" required>
+                            <option value="" disabled selected>Seleccione un cargo</option>
+
+                            {% for cargo in puestos %}
+                                <option value="{{ cargo.id }}">{{ cargo }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
                     <!-- SALARIO -->
                     <div class="col-12 col-md-6">
-
                         <label for="salario" class="form-label fw-semibold small"
                             style="color: var(--erp-text-secondary);">
                             Salario <span style="color: var(--erp-primary);">*</span>
@@ -185,62 +178,88 @@ Registrar empleado | Dodo
                                 $
                             </span>
 
-                            <input type="number" step="0.01" min="0" name="salario" id="salario" class="form-control"
-                                placeholder="0.00" required>
+                            <input type="number" step="0.01" min="0" name="salario"
+                                id="salario" class="form-control" placeholder="0.00" required>
                         </div>
+                    </div>
+
+                </div>
+
+                <!-- SEPARADOR -->
+                <div class="my-4" style="border-top: 1px solid var(--erp-border);"></div>
+
+                <!-- ASIGNACIÓN ORGANIZACIONAL -->
+                <div class="mb-3">
+                    <h2 class="mb-1 fw-semibold" style="font-size: 0.875rem; color: var(--erp-text-primary);">
+                        <i class="bi bi-diagram-3 me-2" style="color: var(--erp-primary);"></i>
+                        Asignación organizacional
+                    </h2>
+
+                    <p class="mb-0" style="font-size: 0.8125rem; color: var(--erp-text-muted);">
+                        Empresa y sucursal a las que pertenecerá el colaborador.
+                    </p>
+                </div>
+
+                <div class="row g-3">
+
+                    <!-- EMPRESA -->
+                    <div class="col-12 col-md-6">
+
+                        <label class="form-label fw-semibold small"
+                            style="color: var(--erp-text-secondary);">
+                            Empresa asignada
+                        </label>
+
+                        <div class="input-group">
+                            <span class="input-group-text"
+                                style="background-color: var(--erp-surface-subtle); border-color: var(--erp-input-border);">
+                                <i class="bi bi-building"></i>
+                            </span>
+
+                            <input type="text" name="empresa"
+                                class="form-control"
+                                value="{{ request.user.empresa }}"
+                                disabled>
+                        </div>
+
+                        <small class="d-block mt-1" style="color: var(--erp-text-muted);">
+                            <i class="bi bi-info-circle me-1"></i>
+                            Empresa asociada a tu cuenta.
+                        </small>
 
                     </div>
 
                     <!-- SUCURSAL -->
-                    <div class="col-12">
+                    <div class="col-12 col-md-6">
 
                         <label for="sucursal" class="form-label fw-semibold small"
                             style="color: var(--erp-text-secondary);">
-                            Empresa <span style="color: var(--erp-primary);">*</span>
+                            Sucursal <span style="color: var(--erp-primary);">*</span>
                         </label>
 
                         <div class="input-group">
-
                             <span class="input-group-text"
                                 style="background-color: var(--erp-surface-subtle); border-color: var(--erp-input-border);">
                                 <i class="bi bi-geo-alt"></i>
                             </span>
 
                             <select name="sucursal" id="sucursal" class="form-select" required>
-                             
-
-                                {% for empresa in empresas %}
-                                <option value="{{ empresa.id }}">
-                                    {{ empresa }}
+                                <option value="" disabled selected>
+                                    Seleccione una sucursal
                                 </option>
+
+                                {% for sucursal in sucursales %}
+                                    <option value="{{ sucursal.id }}">
+                                        {{ sucursal }}
+                                    </option>
                                 {% endfor %}
-
                             </select>
-
                         </div>
 
-                    </div>
-                    <!-- CARGO LABORAL -->
-                    <div class="col-12 col-md-6">
-
-                        <label for="cargo" class="form-label fw-semibold small"
-                            style="color: var(--erp-text-secondary);">
-                            Cargo laboral <span style="color: var(--erp-primary);">*</span>
-                        </label>
-
-                        <select name="cargo" id="cargo" class="form-select" required>
-
-                            <option value="" disabled selected>
-                                Seleccione un cargo
-                            </option>
-
-                            {% for cargo in puestos %}
-                            <option value="{{ cargo.id }}">
-                                {{ cargo }}
-                            </option>
-                            {% endfor %}
-
-                        </select>
+                        <small class="d-block mt-1" style="color: var(--erp-text-muted);">
+                            <i class="bi bi-info-circle me-1"></i>
+                            Selecciona dónde trabajará el empleado.
+                        </small>
 
                     </div>
 
@@ -257,16 +276,10 @@ Registrar empleado | Dodo
                     Los campos marcados con * son obligatorios.
                 </span>
 
-                <div class="d-flex gap-2">
-
-
-
-                    <button type="submit" class="btn dodo-btn-primary">
-                        <i class="bi bi-person-check-fill me-1"></i>
-                        Registrar empleado
-                    </button>
-
-                </div>
+                <button type="submit" class="btn dodo-btn-primary">
+                    <i class="bi bi-person-check-fill me-1"></i>
+                    Registrar empleado
+                </button>
 
             </div>
 

@@ -330,23 +330,36 @@ Punto de Venta | Dodo
         color: #FFFFFF;
     }
 
-    .btn-dodo-cobrar {
-        background: var(--dodo-btn-green);
-        border: 1px solid var(--dodo-btn-green);
-        color: #FFFFFF;
-        font-size: 0.8rem;
-        font-weight: 600;
-        border-radius: var(--dodo-radius);
-        padding: 0.45rem 0.75rem;
-        transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
-    }
+.btn-dodo-cobrar {
+    background-color: var(--dodo-nav-blue);
+    border: 1px solid var(--dodo-nav-blue);
+    color: #FFFFFF;
+    font-size: 0.8rem;
+    font-weight: 600;
+    border-radius: var(--dodo-radius);
+    padding: 0.45rem 0.75rem;
+    transition: all 0.2s ease;
+}
 
-    .btn-dodo-cobrar:hover:not(:disabled),
-    .btn-dodo-cobrar:focus-visible:not(:disabled) {
-        background: var(--dodo-btn-green-hover);
-        border-color: var(--dodo-btn-green-hover);
-        color: #FFFFFF;
-    }
+.btn-dodo-cobrar:hover:not(:disabled) {
+    background-color: rgb(5, 48, 115);
+    border-color: rgb(5, 48, 115);
+    color: #FFFFFF;
+}
+
+.btn-dodo-cobrar:focus-visible {
+    background-color: var(--dodo-nav-blue);
+    color: #FFFFFF;
+    box-shadow: 0 0 0 3px rgba(7, 63, 148, 0.20);
+}
+
+.btn-dodo-cobrar:disabled {
+    background-color: #AAB8CC;
+    border-color: #AAB8CC;
+    color: #FFFFFF;
+    opacity: 0.75;
+    cursor: not-allowed;
+}
 
     .btn-dodo-cancelar {
         background: var(--dodo-btn-red);
@@ -605,13 +618,12 @@ Punto de Venta | Dodo
                     <span id="total">$0.00</span>
                 </div>
 
-              <button type="button" class="btn btn-dodo-cobrar w-100" id="btnCobrar" disabled
-                style="background-color: #09eb67; color: #062814; border: none;">
+            <button type="button" class="btn btn-dodo-cobrar w-100" id="btnCobrar" disabled>
             
                 <i class="bi bi-cash-stack me-1"></i>
                 Cobrar
-
-              </button>
+            
+            </button>
 
                 <button type="button"
                         class="btn btn-dodo-cancelar w-100 mt-1"

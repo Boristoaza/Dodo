@@ -13,14 +13,6 @@ Asignación de usuarios | Dodo ERP
 
         <div class="dodo-page-header-left">
 
-            <a href="" class="dodo-btn-back" title="Volver a Aplicaciones"
-                aria-label="Volver a Aplicaciones">
-
-                <i class="bi bi-arrow-left"></i>
-                <span>Volver</span>
-
-            </a>
-
             <div class="dodo-header-sep d-none d-sm-block"></div>
 
             <div>
@@ -63,18 +55,32 @@ Asignación de usuarios | Dodo ERP
                     <div class="p-3">
 
                         <label class="form-label fw-semibold">
-                            Seleccionar trabajador
+                            Trabajadores sin módulos y permisos asignados
                         </label>
-                        <form method="POST">
+
+                        {% if trabajadores_sin_permisos %}
+
+                     <form method="POST">
                             {% csrf_token %}
 
-                            <select name="empleado" class="form-select">
+                            <select name="empleado" class="form-select" required>
+                                <option value="" selected disabled>Seleccione un trabajador</option>
                                 {% for trabajador in trabajadores_sin_permisos %}
                                 <option value="{{ trabajador.usuario_id }}">
                                     {{ trabajador.nombre_empleado }}
                                 </option>
                                 {% endfor %}
                             </select>
+
+
+                        {% else %}
+
+                        <div class="form-control bg-light text-muted d-flex align-items-center gap-2">
+                            <i class="bi bi-check-circle-fill text-success"></i>
+                            No hay trabajadores pendientes de asignación.
+                        </div>
+
+                        {% endif %}
 
                     </div>
 

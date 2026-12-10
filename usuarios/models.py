@@ -2,7 +2,7 @@
 from django.db import models
 from django.utils.translation import gettext_lazy as _
 from django.contrib.auth.models import User
-from empresas.models import Empresas , Sucursales
+# from empresas.models import Empresas , Sucursales
 
 class Modulos(models.Model):
     nombre = models.CharField(max_length=100)

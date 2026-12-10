@@ -51,6 +51,8 @@ class Sucursales(models.Model):
         return f'{self.nombre_sucursal} - {self.empresa.nombre_empresa}'
 
 
+from usuarios.models import Roles_usuario , Puestos_laborales
+
 class Empleados(models.Model):
 
     usuario = models.OneToOneField(
@@ -68,8 +70,23 @@ class Empleados(models.Model):
         blank=True
     )
 
-    nombre_empleado = models.CharField(max_length=100)
-    cargo = models.CharField(max_length=100)
+    nombre_empleado = models.CharField(max_length=150)
+
+    rol = models.ForeignKey(
+        Roles_usuario,
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name='empleados'
+    )
+
+    puesto_laboral = models.ForeignKey(
+        Puestos_laborales,
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name='empleados'
+    )
 
     sucursal = models.ForeignKey(
         Sucursales,
@@ -89,4 +106,4 @@ class Empleados(models.Model):
         verbose_name_plural = 'Empleados'
 
     def __str__(self):
-        return f"{self.nombre_empleado} - {self.cargo}"
+        return f"{self.nombre_empleado} - {self.puesto_laboral or 'Sin puesto asignado'}"
