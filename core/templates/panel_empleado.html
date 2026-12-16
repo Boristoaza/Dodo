@@ -1,0 +1,452 @@
+{% extends 'master.html' %}
+
+{% block title %}
+Panel del cajero | Dodo
+{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid px-4 py-3">
+
+    <!-- ENCABEZADO -->
+    <div class="dodo-page-header mb-4">
+        <div class="dodo-page-header-left">
+            <div>
+                <h4 class="dodo-page-title mb-1">
+                    Bienvenido, Saul
+                </h4>
+                <p class="dodo-page-subtitle mb-0">
+                    Panel de trabajo · Sucursal Matriz - Centro
+                </p>
+            </div>
+        </div>
+
+        <div class="d-flex gap-2">
+            <span class="dodo-badge dodo-badge--success">
+                <i class="bi bi-circle-fill me-1"
+                   style="font-size: 7px;"></i>
+                Turno activo
+            </span>
+        </div>
+    </div>
+
+
+    <!-- INDICADORES -->
+    <div class="row g-3 mb-4">
+
+        <div class="col-12 col-sm-6 col-xl-3">
+            <div class="dodo-kpi-card p-3 p-md-4 h-100">
+                <div class="d-flex justify-content-between align-items-start">
+                    <span class="dodo-kpi-label">Mis ventas hoy</span>
+                    <div class="dodo-kpi-icon">
+                        <i class="bi bi-cart-check"></i>
+                    </div>
+                </div>
+
+                <h3 class="dodo-kpi-value mt-2 mb-1">$485.60</h3>
+                <small class="text-muted">
+                    18 ventas realizadas
+                </small>
+            </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-xl-3">
+            <div class="dodo-kpi-card p-3 p-md-4 h-100">
+                <div class="d-flex justify-content-between align-items-start">
+                    <span class="dodo-kpi-label">Ventas del mes</span>
+                    <div class="dodo-kpi-icon">
+                        <i class="bi bi-graph-up-arrow"></i>
+                    </div>
+                </div>
+
+                <h3 class="dodo-kpi-value mt-2 mb-1">$8,250.00</h3>
+                <small class="text-muted">
+                    Acumulado personal · Diciembre
+                </small>
+            </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-xl-3">
+            <div class="dodo-kpi-card p-3 p-md-4 h-100">
+                <div class="d-flex justify-content-between align-items-start">
+                    <span class="dodo-kpi-label">Clientes atendidos</span>
+                    <div class="dodo-kpi-icon">
+                        <i class="bi bi-people"></i>
+                    </div>
+                </div>
+
+                <h3 class="dodo-kpi-value mt-2 mb-1">16</h3>
+                <small class="text-muted">
+                    Durante el día de hoy
+                </small>
+            </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-xl-3">
+            <div class="dodo-kpi-card dodo-kpi-card--accent p-3 p-md-4 h-100">
+                <div class="d-flex justify-content-between align-items-start">
+                    <span class="dodo-kpi-label">Estado de caja</span>
+                    <div class="dodo-kpi-icon">
+                        <i class="bi bi-wallet2"></i>
+                    </div>
+                </div>
+
+                <h3 class="dodo-kpi-value mt-2 mb-1">Abierta</h3>
+                <small class="text-muted">
+                    Base inicial: $100.00
+                </small>
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- ACCESOS RAPIDOS -->
+    <div class="dodo-panel p-3 p-md-4 mb-4">
+
+        <div class="dodo-panel-header mb-3">
+            <div>
+                <h5 class="mb-1">Accesos rápidos</h5>
+                <p class="text-muted small mb-0">
+                    Herramientas para tu jornada de trabajo
+                </p>
+            </div>
+        </div>
+
+        <div class="row g-3">
+
+            <div class="col-6 col-md-3">
+                <a href="#"
+                   class="text-decoration-none text-reset">
+                    <div class="border rounded-3 p-3 h-100
+                                d-flex align-items-center gap-3
+                                dodo-quick-action">
+                        <div class="dodo-kpi-icon flex-shrink-0">
+                            <i class="bi bi-cart-plus"></i>
+                        </div>
+                        <div>
+                            <div class="fw-semibold">
+                                Nueva venta
+                            </div>
+                            <small class="text-muted">
+                                Registrar productos
+                            </small>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+            <div class="col-6 col-md-3">
+                <a href="#"
+                   class="text-decoration-none text-reset">
+                    <div class="border rounded-3 p-3 h-100
+                                d-flex align-items-center gap-3
+                                dodo-quick-action">
+                        <div class="dodo-kpi-icon flex-shrink-0">
+                            <i class="bi bi-search"></i>
+                        </div>
+                        <div>
+                            <div class="fw-semibold">
+                                Productos
+                            </div>
+                            <small class="text-muted">
+                                Consultar medicamentos
+                            </small>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+            <div class="col-6 col-md-3">
+                <a href="#"
+                   class="text-decoration-none text-reset">
+                    <div class="border rounded-3 p-3 h-100
+                                d-flex align-items-center gap-3
+                                dodo-quick-action">
+                        <div class="dodo-kpi-icon flex-shrink-0">
+                            <i class="bi bi-receipt"></i>
+                        </div>
+                        <div>
+                            <div class="fw-semibold">
+                                Mis ventas
+                            </div>
+                            <small class="text-muted">
+                                Historial personal
+                            </small>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+            <div class="col-6 col-md-3">
+                <a href="#"
+                   class="text-decoration-none text-reset">
+                    <div class="border rounded-3 p-3 h-100
+                                d-flex align-items-center gap-3
+                                dodo-quick-action">
+                        <div class="dodo-kpi-icon flex-shrink-0">
+                            <i class="bi bi-calculator"></i>
+                        </div>
+                        <div>
+                            <div class="fw-semibold">
+                                Mi caja
+                            </div>
+                            <small class="text-muted">
+                                Movimientos del turno
+                            </small>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+
+    <div class="row g-3">
+
+        <!-- ULTIMAS VENTAS -->
+        <div class="col-12 col-xl-8">
+
+            <div class="dodo-panel p-3 p-md-4 h-100">
+
+                <div class="d-flex justify-content-between
+                            align-items-center flex-wrap gap-2 mb-3">
+
+                    <div>
+                        <h5 class="mb-1">
+                            Mis últimas ventas
+                        </h5>
+                        <p class="text-muted small mb-0">
+                            Registro de tus operaciones recientes
+                        </p>
+                    </div>
+
+                    <a href="#"
+                       class="btn btn-sm dodo-btn-secondary">
+                        Ver historial
+                        <i class="bi bi-arrow-right ms-1"></i>
+                    </a>
+
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table dodo-table align-middle mb-0">
+
+                        <thead>
+                            <tr>
+                                <th class="ps-2">N.º VENTA</th>
+                                <th>HORA</th>
+                                <th>CLIENTE</th>
+                                <th class="text-end">TOTAL</th>
+                                <th class="text-center pe-2">ESTADO</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <tr>
+                                <td class="fw-semibold ps-2 py-3">
+                                    V-00185
+                                </td>
+                                <td>15:42</td>
+                                <td>
+                                    <div class="fw-medium">Consumidor final</div>
+                                    <small class="text-muted">Efectivo · 3 ítems</small>
+                                </td>
+                                <td class="text-end dodo-num fw-semibold">
+                                    $32.50
+                                </td>
+                                <td class="text-center pe-2">
+                                    <span class="dodo-badge dodo-badge--success">
+                                        Pagada
+                                    </span>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td class="fw-semibold ps-2 py-3">
+                                    V-00184
+                                </td>
+                                <td>15:18</td>
+                                <td>
+                                    <div class="fw-medium">María López</div>
+                                    <small class="text-muted">Tarjeta · 2 ítems</small>
+                                </td>
+                                <td class="text-end dodo-num fw-semibold">
+                                    $12.80
+                                </td>
+                                <td class="text-center pe-2">
+                                    <span class="dodo-badge dodo-badge--success">
+                                        Pagada
+                                    </span>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td class="fw-semibold ps-2 py-3">
+                                    V-00183
+                                </td>
+                                <td>14:56</td>
+                                <td>
+                                    <div class="fw-medium">Pedro García</div>
+                                    <small class="text-muted">Efectivo · 5 ítems</small>
+                                </td>
+                                <td class="text-end dodo-num fw-semibold">
+                                    $45.00
+                                </td>
+                                <td class="text-center pe-2">
+                                    <span class="dodo-badge dodo-badge--success">
+                                        Pagada
+                                    </span>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td class="fw-semibold ps-2 py-3">
+                                    V-00182
+                                </td>
+                                <td>14:20</td>
+                                <td>
+                                    <div class="fw-medium">Consumidor final</div>
+                                    <small class="text-muted">Transferencia · 1 ítem</small>
+                                </td>
+                                <td class="text-end dodo-num fw-semibold">
+                                    $8.50
+                                </td>
+                                <td class="text-center pe-2">
+                                    <span class="dodo-badge dodo-badge--success">
+                                        Pagada
+                                    </span>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td class="fw-semibold ps-2 py-3">
+                                    V-00181
+                                </td>
+                                <td>13:45</td>
+                                <td>
+                                    <div class="fw-medium">Laura Torres</div>
+                                    <small class="text-muted">Efectivo · 4 ítems</small>
+                                </td>
+                                <td class="text-end dodo-num fw-semibold">
+                                    $26.90
+                                </td>
+                                <td class="text-center pe-2">
+                                    <span class="dodo-badge dodo-badge--success">
+                                        Pagada
+                                    </span>
+                                </td>
+                            </tr>
+
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+        </div>
+
+
+        <!-- INFORMACION DEL TURNO -->
+        <div class="col-12 col-xl-4">
+
+            <div class="dodo-panel p-3 p-md-4 h-100 d-flex flex-column justify-content-between">
+
+                <div>
+                    <div class="mb-3">
+                        <h5 class="mb-1">
+                            Mi turno
+                        </h5>
+                        <p class="text-muted small mb-0">
+                            Información de tu jornada actual
+                        </p>
+                    </div>
+
+                    <div class="d-flex justify-content-between
+                                align-items-center py-3 border-bottom">
+                        <span class="text-muted small">
+                            Sucursal
+                        </span>
+                        <span class="fw-semibold small">
+                            Matriz - Centro
+                        </span>
+                    </div>
+
+                    <div class="d-flex justify-content-between
+                                align-items-center py-3 border-bottom">
+                        <span class="text-muted small">
+                            Hora de entrada
+                        </span>
+                        <span class="fw-semibold small">
+                            08:00
+                        </span>
+                    </div>
+
+                    <div class="d-flex justify-content-between
+                                align-items-center py-3 border-bottom">
+                        <span class="text-muted small">
+                            Ventas realizadas
+                        </span>
+                        <span class="fw-semibold small">
+                            18
+                        </span>
+                    </div>
+
+                    <div class="d-flex justify-content-between
+                                align-items-center py-3 border-bottom">
+                        <span class="text-muted small">
+                            Efectivo en caja
+                        </span>
+                        <span class="fw-semibold small">
+                            $342.10
+                        </span>
+                    </div>
+
+                    <div class="d-flex justify-content-between
+                                align-items-center py-3 border-bottom">
+                        <span class="text-muted small">
+                            Método más utilizado
+                        </span>
+                        <span class="fw-semibold small">
+                            Efectivo (62%)
+                        </span>
+                    </div>
+                </div>
+
+                <div class="mt-4 p-3 rounded-3"
+                     style="background: var(--erp-surface-subtle);">
+
+                    <div class="d-flex align-items-center gap-2 mb-2">
+                        <i class="bi bi-info-circle text-primary"></i>
+                        <span class="fw-semibold small">
+                            Recordatorio
+                        </span>
+                    </div>
+
+                    <p class="text-muted small mb-0">
+                        Recuerda verificar el efectivo y comprobantes
+                        de tu caja antes de cerrar el turno.
+                    </p>
+
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<style>
+    .dodo-quick-action {
+        transition: border-color .2s, background-color .2s;
+    }
+
+    .dodo-quick-action:hover {
+        border-color: var(--erp-primary) !important;
+        background-color: var(--erp-primary-bg);
+    }
+</style>
+
+{% endblock %}

@@ -88,6 +88,14 @@ def main_view(request):
 
     return render(request, 'main.html', contexto)
 
+def dashboard_view(request):
+    return render(request,'panel_control.html')
+
+def panel_empresa(request):
+    return render(request,'panel_empresa.html')
+
+def panel_empleado(request):
+    return render(request,'panel_empleado.html')
 
 @login_required
 def registrar_cliente(request):

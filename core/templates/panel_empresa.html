@@ -1,0 +1,738 @@
+{% extends 'master.html' %}
+
+{% block title %}
+Dashboard | Dodo
+{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid px-4 py-3">
+
+    <!-- ENCABEZADO -->
+    <div class="dodo-page-header mb-4">
+
+        <div class="dodo-page-header-left">
+            <div>
+                <h1 class="dodo-page-title">Panel de control</h1>
+                <p class="dodo-page-subtitle mb-0">
+                    Resumen general y rendimiento de tu empresa
+                </p>
+            </div>
+        </div>
+
+        <div class="d-flex align-items-center gap-2">
+            <span class="dodo-badge dodo-badge--success">
+                <i class="bi bi-circle-fill" style="font-size: .45rem;"></i>
+                Empresa activa
+            </span>
+        </div>
+
+    </div>
+
+
+    <!-- INDICADORES PRINCIPALES -->
+    <div class="row g-3 mb-4">
+
+        <!-- VENTAS DEL DIA -->
+        <div class="col-12 col-sm-6 col-xl-3">
+            <div class="card dodo-kpi-card dodo-kpi-card--accent h-100">
+                <div class="card-body p-3 p-md-4">
+
+                    <div class="d-flex justify-content-between align-items-center">
+
+                        <div>
+                            <div class="dodo-kpi-label mb-1">
+                                Ventas de hoy
+                            </div>
+
+                            <div class="dodo-kpi-value">
+                                $ 2.485,60
+                            </div>
+
+                            <small style="color: var(--erp-success-text);">
+                                <i class="bi bi-arrow-up-right"></i>
+                                +8.4% respecto a ayer
+                            </small>
+                        </div>
+
+                        <div class="dodo-kpi-icon" style="color: var(--erp-primary);">
+                            <i class="bi bi-cash-stack"></i>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+
+        <!-- VENTAS DEL MES -->
+        <div class="col-12 col-sm-6 col-xl-3">
+            <div class="card dodo-kpi-card h-100"
+                 style="border-top-color: var(--erp-success-text);">
+
+                <div class="card-body p-3 p-md-4">
+
+                    <div class="d-flex justify-content-between align-items-center">
+
+                        <div>
+                            <div class="dodo-kpi-label mb-1">
+                                Ventas del mes
+                            </div>
+
+                            <div class="dodo-kpi-value"
+                                 style="color: var(--erp-success-text);">
+                                $ 48.650
+                            </div>
+
+                            <small style="color: var(--erp-success-text);">
+                                <i class="bi bi-arrow-up-right"></i>
+                                +12.6% este mes
+                            </small>
+                        </div>
+
+                        <div class="dodo-kpi-icon"
+                             style="background-color: var(--erp-success-bg);
+                                    border-color: var(--erp-success-border);
+                                    color: var(--erp-success-text);">
+                            <i class="bi bi-graph-up-arrow"></i>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+
+        <!-- SUCURSALES -->
+        <div class="col-12 col-sm-6 col-xl-3">
+            <div class="card dodo-kpi-card h-100">
+
+                <div class="card-body p-3 p-md-4">
+
+                    <div class="d-flex justify-content-between align-items-center">
+
+                        <div>
+                            <div class="dodo-kpi-label mb-1">
+                                Sucursales
+                            </div>
+
+                            <div class="dodo-kpi-value">
+                                5
+                            </div>
+
+                            <small style="color: var(--erp-text-muted);">
+                                Establecimientos registrados
+                            </small>
+                        </div>
+
+                        <div class="dodo-kpi-icon" style="color: var(--erp-primary);">
+                            <i class="bi bi-shop"></i>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+
+        <!-- EMPLEADOS -->
+        <div class="col-12 col-sm-6 col-xl-3">
+            <div class="card dodo-kpi-card h-100"
+                 style="border-top-color: var(--erp-warning-text);">
+
+                <div class="card-body p-3 p-md-4">
+
+                    <div class="d-flex justify-content-between align-items-center">
+
+                        <div>
+                            <div class="dodo-kpi-label mb-1">
+                                Trabajadores
+                            </div>
+
+                            <div class="dodo-kpi-value">
+                                42
+                            </div>
+
+                            <small style="color: var(--erp-text-muted);">
+                                Personal de toda la empresa
+                            </small>
+                        </div>
+
+                        <div class="dodo-kpi-icon"
+                             style="background-color: var(--erp-warning-bg);
+                                    border-color: var(--erp-warning-border);
+                                    color: var(--erp-warning-text);">
+                            <i class="bi bi-people"></i>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- SEGUNDA FILA -->
+    <div class="row g-3 mb-4">
+
+        <!-- GRAFICA DE VENTAS -->
+        <div class="col-12 col-xl-8">
+
+            <div class="dodo-panel p-3 p-md-4 h-100">
+
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+
+                    <div>
+                        <h2 class="mb-1 fw-semibold"
+                            style="font-size: .95rem; color: var(--erp-text-primary);">
+                            Rendimiento de ventas
+                        </h2>
+
+                        <p class="mb-0"
+                           style="font-size: .78rem; color: var(--erp-text-muted);">
+                            Evolución de las ventas de tu empresa
+                        </p>
+                    </div>
+
+                    <select class="form-select form-select-sm" style="width: 145px;">
+                        <option>Últimos 12 meses</option>
+                        <option>Últimos 6 meses</option>
+                        <option>Este año</option>
+                    </select>
+
+                </div>
+
+
+                <div class="d-flex align-items-end gap-3 mb-4">
+
+                    <div>
+                        <div class="dodo-kpi-value mb-0">
+                            $ 48.650
+                        </div>
+
+                        <small style="color: var(--erp-text-muted);">
+                            Total vendido en diciembre
+                        </small>
+                    </div>
+
+                    <span class="dodo-badge dodo-badge--success mb-1">
+                        <i class="bi bi-arrow-up-right"></i>
+                        +12.6%
+                    </span>
+
+                </div>
+
+
+                <!-- BARRAS CON VALORES SIMULADOS -->
+                <div class="d-flex align-items-end justify-content-between gap-2 pt-3 px-2"
+                     style="height: 200px; border-bottom: 1px solid var(--erp-border);">
+
+                    <div class="d-flex flex-column align-items-center justify-content-end h-100 flex-fill gap-1">
+                        <small style="font-size: .62rem; color: var(--erp-text-muted);">$20.4k</small>
+                        <div style="height: 42%; width: 65%; max-width: 36px; background: var(--erp-primary-bg); border-radius: 5px 5px 0 0;" title="Enero: $20.430"></div>
+                        <small style="font-size: .68rem; color: var(--erp-text-muted);">Ene</small>
+                    </div>
+
+                    <div class="d-flex flex-column align-items-center justify-content-end h-100 flex-fill gap-1">
+                        <small style="font-size: .62rem; color: var(--erp-text-muted);">$23.3k</small>
+                        <div style="height: 48%; width: 65%; max-width: 36px; background: var(--erp-primary-bg); border-radius: 5px 5px 0 0;" title="Febrero: $23.350"></div>
+                        <small style="font-size: .68rem; color: var(--erp-text-muted);">Feb</small>
+                    </div>
+
+                    <div class="d-flex flex-column align-items-center justify-content-end h-100 flex-fill gap-1">
+                        <small style="font-size: .62rem; color: var(--erp-text-muted);">$26.7k</small>
+                        <div style="height: 55%; width: 65%; max-width: 36px; background: var(--erp-primary-bg); border-radius: 5px 5px 0 0;" title="Marzo: $26.750"></div>
+                        <small style="font-size: .68rem; color: var(--erp-text-muted);">Mar</small>
+                    </div>
+
+                    <div class="d-flex flex-column align-items-center justify-content-end h-100 flex-fill gap-1">
+                        <small style="font-size: .62rem; color: var(--erp-text-muted);">$21.9k</small>
+                        <div style="height: 45%; width: 65%; max-width: 36px; background: var(--erp-primary-bg); border-radius: 5px 5px 0 0;" title="Abril: $21.890"></div>
+                        <small style="font-size: .68rem; color: var(--erp-text-muted);">Abr</small>
+                    </div>
+
+                    <div class="d-flex flex-column align-items-center justify-content-end h-100 flex-fill gap-1">
+                        <small style="font-size: .62rem; color: var(--erp-text-muted);">$29.2k</small>
+                        <div style="height: 60%; width: 65%; max-width: 36px; background: var(--erp-primary-bg); border-radius: 5px 5px 0 0;" title="Mayo: $29.190"></div>
+                        <small style="font-size: .68rem; color: var(--erp-text-muted);">May</small>
+                    </div>
+
+                    <div class="d-flex flex-column align-items-center justify-content-end h-100 flex-fill gap-1">
+                        <small style="font-size: .62rem; color: var(--erp-text-muted);">$32.1k</small>
+                        <div style="height: 66%; width: 65%; max-width: 36px; background: var(--erp-primary-bg); border-radius: 5px 5px 0 0;" title="Junio: $32.110"></div>
+                        <small style="font-size: .68rem; color: var(--erp-text-muted);">Jun</small>
+                    </div>
+
+                    <div class="d-flex flex-column align-items-center justify-content-end h-100 flex-fill gap-1">
+                        <small style="font-size: .62rem; color: var(--erp-text-muted);">$28.2k</small>
+                        <div style="height: 58%; width: 65%; max-width: 36px; background: var(--erp-primary-bg); border-radius: 5px 5px 0 0;" title="Julio: $28.215"></div>
+                        <small style="font-size: .68rem; color: var(--erp-text-muted);">Jul</small>
+                    </div>
+
+                    <div class="d-flex flex-column align-items-center justify-content-end h-100 flex-fill gap-1">
+                        <small style="font-size: .62rem; color: var(--erp-text-muted);">$35.5k</small>
+                        <div style="height: 73%; width: 65%; max-width: 36px; background: var(--erp-primary-bg); border-radius: 5px 5px 0 0;" title="Agosto: $35.510"></div>
+                        <small style="font-size: .68rem; color: var(--erp-text-muted);">Ago</small>
+                    </div>
+
+                    <div class="d-flex flex-column align-items-center justify-content-end h-100 flex-fill gap-1">
+                        <small style="font-size: .62rem; color: var(--erp-text-muted);">$33.1k</small>
+                        <div style="height: 68%; width: 65%; max-width: 36px; background: var(--erp-primary-bg); border-radius: 5px 5px 0 0;" title="Septiembre: $33.080"></div>
+                        <small style="font-size: .68rem; color: var(--erp-text-muted);">Sep</small>
+                    </div>
+
+                    <div class="d-flex flex-column align-items-center justify-content-end h-100 flex-fill gap-1">
+                        <small style="font-size: .62rem; color: var(--erp-text-muted);">$39.9k</small>
+                        <div style="height: 82%; width: 65%; max-width: 36px; background: var(--erp-primary-bg); border-radius: 5px 5px 0 0;" title="Octubre: $39.890"></div>
+                        <small style="font-size: .68rem; color: var(--erp-text-muted);">Oct</small>
+                    </div>
+
+                    <div class="d-flex flex-column align-items-center justify-content-end h-100 flex-fill gap-1">
+                        <small style="font-size: .62rem; color: var(--erp-text-muted);">$43.8k</small>
+                        <div style="height: 90%; width: 65%; max-width: 36px; background: var(--erp-primary-bg); border-radius: 5px 5px 0 0;" title="Noviembre: $43.785"></div>
+                        <small style="font-size: .68rem; color: var(--erp-text-muted);">Nov</small>
+                    </div>
+
+                    <div class="d-flex flex-column align-items-center justify-content-end h-100 flex-fill gap-1">
+                        <small class="fw-semibold" style="font-size: .62rem; color: var(--erp-primary);">$48.6k</small>
+                        <div style="height: 100%; width: 65%; max-width: 36px; background: var(--erp-primary); border-radius: 5px 5px 0 0;" title="Diciembre: $48.650"></div>
+                        <small class="fw-semibold" style="font-size: .68rem; color: var(--erp-text-primary);">Dic</small>
+                    </div>
+
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center mt-3 pt-1">
+
+                    <small style="color: var(--erp-text-muted);">
+                        Acumulado 12 meses: <strong style="color: var(--erp-text-primary);">$ 381.910</strong>
+                    </small>
+
+                    <a href="#"
+                       class="text-decoration-none fw-semibold"
+                       style="font-size: .78rem; color: var(--erp-primary);">
+                        Ver reporte <i class="bi bi-arrow-right ms-1"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- RESUMEN DE INVENTARIO -->
+        <div class="col-12 col-xl-4">
+
+            <div class="dodo-panel p-3 p-md-4 h-100 d-flex flex-column justify-content-between">
+
+                <div>
+                    <h2 class="mb-1 fw-semibold"
+                        style="font-size: .95rem; color: var(--erp-text-primary);">
+                        Estado del inventario
+                    </h2>
+
+                    <p class="mb-4"
+                       style="font-size: .78rem; color: var(--erp-text-muted);">
+                        Situación general de los productos
+                    </p>
+
+
+                    <div class="mb-4 pb-3" style="border-bottom: 1px solid var(--erp-border);">
+
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+
+                            <span class="dodo-kpi-label">
+                                Productos registrados
+                            </span>
+
+                            <strong style="font-size: 1.25rem; color: var(--erp-text-primary);">
+                                2.450
+                            </strong>
+
+                        </div>
+
+                        <div class="dodo-kpi-label">
+                            Catálogo de medicamentos e insumos
+                        </div>
+
+                    </div>
+
+
+                    <div class="mb-3">
+
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="small">Disponibles</span>
+                            <strong class="small">2.180</strong>
+                        </div>
+
+                        <div class="progress" style="height: 7px; background: var(--erp-surface-subtle);">
+                            <div class="progress-bar"
+                                 style="width: 89%; background: var(--erp-success-text);">
+                            </div>
+                        </div>
+
+                    </div>
+
+
+                    <div class="mb-3">
+
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="small">Stock bajo</span>
+                            <strong class="small">185</strong>
+                        </div>
+
+                        <div class="progress" style="height: 7px; background: var(--erp-surface-subtle);">
+                            <div class="progress-bar"
+                                 style="width: 8%; background: var(--erp-warning-text);">
+                            </div>
+                        </div>
+
+                    </div>
+
+
+                    <div class="mb-4">
+
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="small">Agotados</span>
+                            <strong class="small">85</strong>
+                        </div>
+
+                        <div class="progress" style="height: 7px; background: var(--erp-surface-subtle);">
+                            <div class="progress-bar"
+                                 style="width: 3%; background: var(--erp-danger-text);">
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+
+                <a href="#"
+                   class="text-decoration-none fw-semibold"
+                   style="font-size: .78rem; color: var(--erp-primary);">
+                    Revisar inventario
+                    <i class="bi bi-arrow-right ms-1"></i>
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- TERCERA FILA: SUCURSALES -->
+    <div class="dodo-panel overflow-hidden mb-4">
+
+        <div class="px-3 px-md-4 py-3 d-flex justify-content-between align-items-center flex-wrap gap-2"
+             style="background-color: var(--erp-surface-subtle);
+                    border-bottom: 1px solid var(--erp-border);">
+
+            <div>
+                <h2 class="mb-1 fw-semibold"
+                    style="font-size: .95rem; color: var(--erp-text-primary);">
+                    Rendimiento de sucursales
+                </h2>
+
+                <small style="font-size: .75rem; color: var(--erp-text-muted);">
+                    Comparación de ventas y trabajadores por establecimiento
+                </small>
+            </div>
+
+            <a href="#"
+               class="text-decoration-none fw-semibold"
+               style="font-size: .8125rem; color: var(--erp-primary);">
+                Administrar sucursales
+                <i class="bi bi-arrow-right ms-1"></i>
+            </a>
+
+        </div>
+
+
+        <div class="table-responsive">
+
+            <table class="table dodo-table align-middle mb-0">
+
+                <thead>
+                    <tr>
+                        <th class="ps-3 ps-md-4">Sucursal</th>
+                        <th>Ubicación</th>
+                        <th class="text-center">Trabajadores</th>
+                        <th class="text-end">Ventas del mes</th>
+                        <th class="text-end">Participación</th>
+                        <th class="ps-3 pe-3 pe-md-4">Estado</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td class="fw-semibold ps-3 ps-md-4 py-3">Matriz - Centro</td>
+                        <td>Guayaquil</td>
+                        <td class="text-center dodo-num">14</td>
+                        <td class="text-end dodo-num fw-semibold">$ 18.500</td>
+                        <td class="text-end">38%</td>
+                        <td class="ps-3 pe-3 pe-md-4">
+                            <span class="dodo-badge dodo-badge--success">Activa</span>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="fw-semibold ps-3 ps-md-4 py-3">Sucursal Norte</td>
+                        <td>Alborada</td>
+                        <td class="text-center dodo-num">9</td>
+                        <td class="text-end dodo-num fw-semibold">$ 11.200</td>
+                        <td class="text-end">23%</td>
+                        <td class="ps-3 pe-3 pe-md-4">
+                            <span class="dodo-badge dodo-badge--success">Activa</span>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="fw-semibold ps-3 ps-md-4 py-3">Sucursal Sur</td>
+                        <td>Guasmo</td>
+                        <td class="text-center dodo-num">7</td>
+                        <td class="text-end dodo-num fw-semibold">$ 8.450</td>
+                        <td class="text-end">17.4%</td>
+                        <td class="ps-3 pe-3 pe-md-4">
+                            <span class="dodo-badge dodo-badge--success">Activa</span>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="fw-semibold ps-3 ps-md-4 py-3">Sucursal Samborondón</td>
+                        <td>Samborondón</td>
+                        <td class="text-center dodo-num">6</td>
+                        <td class="text-end dodo-num fw-semibold">$ 6.500</td>
+                        <td class="text-end">13.4%</td>
+                        <td class="ps-3 pe-3 pe-md-4">
+                            <span class="dodo-badge dodo-badge--success">Activa</span>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="fw-semibold ps-3 ps-md-4 py-3">Sucursal Kennedy</td>
+                        <td>Kennedy</td>
+                        <td class="text-center dodo-num">6</td>
+                        <td class="text-end dodo-num fw-semibold">$ 4.000</td>
+                        <td class="text-end">8.2%</td>
+                        <td class="ps-3 pe-3 pe-md-4">
+                            <span class="dodo-badge dodo-badge--success">Activa</span>
+                        </td>
+                    </tr>
+
+                </tbody>
+
+                <tfoot>
+                    <tr style="background-color: var(--erp-surface-subtle);">
+                        <td colspan="2" class="fw-bold ps-3 ps-md-4 py-3">Total de la empresa</td>
+                        <td class="text-center fw-bold dodo-num">42</td>
+                        <td class="text-end fw-bold dodo-num">$ 48.650</td>
+                        <td class="text-end fw-bold">100%</td>
+                        <td class="ps-3 pe-3 pe-md-4"></td>
+                    </tr>
+                </tfoot>
+
+            </table>
+
+        </div>
+
+    </div>
+
+
+    <!-- CUARTA FILA -->
+    <div class="row g-3 mb-4">
+
+        <!-- PRODUCTOS MAS VENDIDOS -->
+        <div class="col-12 col-xl-7">
+
+            <div class="dodo-panel overflow-hidden h-100">
+
+                <div class="px-3 px-md-4 py-3 d-flex justify-content-between align-items-center"
+                     style="background-color: var(--erp-surface-subtle);
+                            border-bottom: 1px solid var(--erp-border);">
+
+                    <h2 class="mb-0 fw-semibold"
+                        style="font-size: .95rem; color: var(--erp-text-primary);">
+                        Productos más vendidos
+                    </h2>
+
+                    <a href="#"
+                       class="text-decoration-none fw-semibold"
+                       style="font-size: .78rem; color: var(--erp-primary);">
+                        Ver reporte <i class="bi bi-arrow-right ms-1"></i>
+                    </a>
+
+                </div>
+
+
+                <div class="table-responsive">
+
+                    <table class="table dodo-table align-middle mb-0">
+
+                        <thead>
+                            <tr>
+                                <th class="ps-3 ps-md-4">Producto</th>
+                                <th class="text-center">Unidades</th>
+                                <th class="text-end pe-3 pe-md-4">Total vendido</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <tr>
+                                <td class="fw-semibold ps-3 ps-md-4 py-3">Paracetamol 500 mg</td>
+                                <td class="text-center dodo-num">1.250</td>
+                                <td class="text-end dodo-num fw-semibold pe-3 pe-md-4">$ 1.875,00</td>
+                            </tr>
+
+                            <tr>
+                                <td class="fw-semibold ps-3 ps-md-4 py-3">Ibuprofeno 400 mg</td>
+                                <td class="text-center dodo-num">840</td>
+                                <td class="text-end dodo-num fw-semibold pe-3 pe-md-4">$ 1.260,00</td>
+                            </tr>
+
+                            <tr>
+                                <td class="fw-semibold ps-3 ps-md-4 py-3">Amoxicilina 500 mg</td>
+                                <td class="text-center dodo-num">620</td>
+                                <td class="text-end dodo-num fw-semibold pe-3 pe-md-4">$ 2.480,00</td>
+                            </tr>
+
+                            <tr>
+                                <td class="fw-semibold ps-3 ps-md-4 py-3">Loratadina 10 mg</td>
+                                <td class="text-center dodo-num">540</td>
+                                <td class="text-end dodo-num fw-semibold pe-3 pe-md-4">$ 810,00</td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ACTIVIDAD RECIENTE -->
+        <div class="col-12 col-xl-5">
+
+            <div class="dodo-panel p-3 p-md-4 h-100">
+
+                <h2 class="mb-1 fw-semibold"
+                    style="font-size: .95rem; color: var(--erp-text-primary);">
+                    Actividad reciente
+                </h2>
+
+                <p class="mb-3"
+                   style="font-size: .78rem; color: var(--erp-text-muted);">
+                    Últimos movimientos de tu empresa
+                </p>
+
+
+                <div class="d-flex align-items-start gap-3 py-3"
+                     style="border-bottom: 1px solid var(--erp-border);">
+
+                    <div class="dodo-kpi-icon flex-shrink-0"
+                         style="color: var(--erp-success-text);
+                                background-color: var(--erp-success-bg);
+                                border-color: var(--erp-success-border);">
+                        <i class="bi bi-cart-check"></i>
+                    </div>
+
+                    <div class="flex-grow-1">
+                        <div class="small">
+                            Se registró una nueva venta en
+                            <strong>Matriz - Centro</strong> ($ 142,50).
+                        </div>
+
+                        <small style="color: var(--erp-text-muted);">
+                            Hace 5 minutos
+                        </small>
+                    </div>
+
+                </div>
+
+
+                <div class="d-flex align-items-start gap-3 py-3"
+                     style="border-bottom: 1px solid var(--erp-border);">
+
+                    <div class="dodo-kpi-icon flex-shrink-0"
+                         style="color: var(--erp-primary);
+                                background-color: var(--erp-primary-bg);">
+                        <i class="bi bi-person-plus"></i>
+                    </div>
+
+                    <div class="flex-grow-1">
+                        <div class="small">
+                            Se registró un nuevo trabajador:
+                            <strong>María López</strong> (Sucursal Norte).
+                        </div>
+
+                        <small style="color: var(--erp-text-muted);">
+                            Hace 30 minutos
+                        </small>
+                    </div>
+
+                </div>
+
+
+                <div class="d-flex align-items-start gap-3 py-3"
+                     style="border-bottom: 1px solid var(--erp-border);">
+
+                    <div class="dodo-kpi-icon flex-shrink-0"
+                         style="color: var(--erp-warning-text);
+                                background-color: var(--erp-warning-bg);
+                                border-color: var(--erp-warning-border);">
+                        <i class="bi bi-exclamation-triangle"></i>
+                    </div>
+
+                    <div class="flex-grow-1">
+                        <div class="small">
+                            <strong>Amoxicilina 500 mg</strong> alcanzó stock bajo en Matriz - Centro.
+                        </div>
+
+                        <small style="color: var(--erp-text-muted);">
+                            Hace 1 hora
+                        </small>
+                    </div>
+
+                </div>
+
+
+                <div class="d-flex align-items-start gap-3 pt-3">
+
+                    <div class="dodo-kpi-icon flex-shrink-0"
+                         style="color: var(--erp-primary);
+                                background-color: var(--erp-primary-bg);">
+                        <i class="bi bi-truck"></i>
+                    </div>
+
+                    <div class="flex-grow-1">
+                        <div class="small">
+                            Se registró compra a proveedor <strong>Distribuidora FarmaAndes</strong>.
+                        </div>
+
+                        <small style="color: var(--erp-text-muted);">
+                            Hace 3 horas
+                        </small>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+</div>
+
+{% endblock %}

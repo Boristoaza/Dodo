@@ -442,6 +442,30 @@ Punto de Venta | Dodo
         background-color: #07cc59 !important;
         color: #062814 !important;
     }
+
+/* Corrección del modal de cobro */
+#modalCobro .modal-content {
+    background-color: #F9FAFC !important;
+    border: 1px solid #DCE2EA;
+    border-radius: 4px;
+    opacity: 1;
+}
+
+#modalCobro .modal-header {
+    background-color: rgb(7, 63, 148) !important;
+    color: #FFFFFF;
+}
+
+#modalCobro .modal-body {
+    background-color: #F9FAFC;
+    color: #111827;
+}
+
+#modalCobro .modal-footer {
+    background-color: #EEF2F6 !important;
+    border-top: 1px solid #DCE2EA !important;
+}
+
 </style>
 
 <div class="dodo-pos-page">
@@ -504,10 +528,11 @@ Punto de Venta | Dodo
                      data-id="{{ producto.id }}"
                      data-price="{{ precio_prod }}">
 
-                    <div class="product-image">
+                    {% if producto.imagen %}
+                        <img src="/media/{{ producto.imagen }}" alt="{{ producto.nombre_producto }}">
+                    {% else %}
                         <i class="bi bi-capsule"></i>
-                    </div>
-
+                    {% endif %}
                     <div class="product-info">
 
                         <div class="product-name">

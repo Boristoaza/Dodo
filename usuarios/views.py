@@ -7,7 +7,6 @@ def login_view(request):
     if request.method == 'POST':
         correo = request.POST.get('correo')
         contrasenia = request.POST.get('contrasenia')
-
         obtener_username = User.objects.filter(email=correo).values_list('username',flat=True).first()
         if obtener_username:
           user = authenticate(request, username=obtener_username, password=contrasenia)

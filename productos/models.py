@@ -1,7 +1,8 @@
 
 from django.db import models
 from django.core.validators import MinValueValidator
-
+from django.contrib.auth.models import User
+from empresas.models import Empresas,Sucursales
 
 class Producto(models.Model):
 
@@ -29,6 +30,30 @@ class Producto(models.Model):
         ('intravenosa', 'Intravenosa'),
         ('otra', 'Otra'),
     ]
+
+    usuario = models.ForeignKey(
+        User,
+        on_delete=models.PROTECT,
+        related_name='productos_registrados',
+        null=True,
+        blank=True
+    )
+
+    empresa = models.ForeignKey(
+        Empresas,
+        on_delete=models.PROTECT,
+        related_name='productos',
+        null=True,
+        blank=True
+    )
+
+    sucursal = models.ForeignKey(
+        Sucursales,
+        on_delete=models.PROTECT,
+        related_name='productos',
+        null=True,
+        blank=True
+    )
 
     # Información general
     nombre_producto = models.CharField(max_length=200)
@@ -87,6 +112,15 @@ class Producto(models.Model):
 
 class Lote(models.Model):
 
+    usuario = models.ForeignKey(User,on_delete=models.PROTECT,related_name='lotes_registrados',  null=True,
+    blank=True)
+
+    empresa = models.ForeignKey(Empresas,on_delete=models.PROTECT,related_name='lotes',  null=True,
+    blank=True)
+
+    sucursal = models.ForeignKey(Sucursales,on_delete=models.PROTECT , related_name='lotes' ,  null=True,
+    blank=True)
+
     producto = models.ForeignKey(
         Producto,
         on_delete=models.PROTECT,
@@ -123,8 +157,8 @@ class Lote(models.Model):
     class Meta:
         constraints = [
             models.UniqueConstraint(
-                fields=['producto', 'numero_lote'],
-                name='producto_numero_lote_unico'
+                fields=['empresa', 'sucursal', 'producto', 'numero_lote'],
+                name='lote_empresa_sucursal_producto_unico'
             )
         ]
         ordering = ['fecha_caducidad']
