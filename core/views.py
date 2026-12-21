@@ -48,6 +48,10 @@ def main_view(request):
     usuario = request.user
 
     modulo_permiso = Modulos_permisos.objects.filter(empleado=usuario).first()
+    modulo_permiso2 = Modulos_permisos.objects.filter(empleado=usuario).values()
+
+    print(type(modulo_permiso2))
+
 
     if not modulo_permiso:
         contexto = {

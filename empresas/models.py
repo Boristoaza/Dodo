@@ -90,7 +90,9 @@ class Empleados(models.Model):
 
     sucursal = models.ForeignKey(
         Sucursales,
-        on_delete=models.CASCADE
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True
     )
 
     salario = models.DecimalField(

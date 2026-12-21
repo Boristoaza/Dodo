@@ -21,12 +21,26 @@ Iniciar sesión | Dodo
 
     /* PANEL IZQUIERDO */
     .dodo-login-brand-panel {
-        background: var(--dodo-nav-blue);
+        background-color: var(--dodo-nav-blue);
+        background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px);
+        background-size: 22px 22px;
         color: #FFFFFF;
         position: relative;
+        overflow: hidden;
+    }
+
+    .dodo-login-abstract-lines {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 0;
     }
 
     .dodo-login-content {
+        position: relative;
+        z-index: 1;
         max-width: 580px;
         width: 100%;
     }
@@ -118,14 +132,14 @@ Iniciar sesión | Dodo
 
     .dodo-login-form-content {
         width: 100%;
-        max-width: 390px;
+        max-width: 350px;
     }
 
     .dodo-login-brand {
         display: flex;
         align-items: center;
         gap: 10px;
-        margin-bottom: 42px;
+        margin-bottom: 34px;
     }
 
     .dodo-login-brand-name {
@@ -133,6 +147,12 @@ Iniciar sesión | Dodo
         font-weight: 700;
         color: var(--dodo-nav-blue);
         letter-spacing: -1px;
+    }
+
+    .dodo-login-brand-dot {
+        color: #dc3545;
+        margin: 0;
+        padding: 0;
     }
 
     .dodo-login-brand-sub {
@@ -146,29 +166,31 @@ Iniciar sesión | Dodo
 
     .dodo-login-title {
         color: var(--dodo-text);
-        font-size: 1.65rem;
+        font-size: 1.55rem;
         font-weight: 700;
     }
 
     .dodo-login-subtitle {
         color: var(--dodo-muted);
-        font-size: .88rem;
-        line-height: 1.6;
+        font-size: .85rem;
+        line-height: 1.55;
     }
 
     .dodo-login-form-panel .form-label {
         color: #334155;
-        font-size: .84rem;
+        font-size: .8rem;
         font-weight: 600;
+        margin-bottom: 5px;
     }
 
     .dodo-login-form-panel .form-control {
-        min-height: 45px;
+        min-height: 40px;
+        height: 40px;
         background: #F8FAFC;
         border: 1px solid #CBD5E1;
         border-radius: 5px;
-        font-size: .88rem;
-        padding: 10px 13px;
+        font-size: .85rem;
+        padding: 8px 12px;
     }
 
     .dodo-login-form-panel .form-control:focus {
@@ -178,13 +200,13 @@ Iniciar sesión | Dodo
     }
 
     .dodo-login-submit {
-        min-height: 46px;
+        min-height: 41px;
         background: var(--dodo-nav-blue);
         border: 1px solid var(--dodo-nav-blue);
         border-radius: 5px;
         color: #FFFFFF;
         font-weight: 600;
-        font-size: .9rem;
+        font-size: .86rem;
         transition: background .2s ease;
     }
 
@@ -196,8 +218,8 @@ Iniciar sesión | Dodo
 
     .dodo-login-footer {
         border-top: 1px solid var(--dodo-line);
-        margin-top: 38px;
-        padding-top: 18px;
+        margin-top: 34px;
+        padding-top: 16px;
         color: var(--dodo-muted);
         font-size: .75rem;
     }
@@ -207,43 +229,26 @@ Iniciar sesión | Dodo
     }
 
     .dodo-password-wrapper .form-control {
-        padding-right: 45px;
+        padding-right: 40px;
     }
 
     .dodo-password-toggle {
         position: absolute;
         top: 50%;
-        right: 12px;
+        right: 10px;
         transform: translateY(-50%);
         border: none;
         background: transparent;
         color: #64748B;
         cursor: pointer;
-        padding: 5px;
-        font-size: 1.1rem;
+        padding: 4px;
+        font-size: 1rem;
+        line-height: 1;
     }
 
     .dodo-password-toggle:hover {
         color: var(--dodo-nav-blue);
     }
-
-    /* texturas  */
-    .dodo-login-brand-panel {
-        background-color: var(--dodo-nav-blue);
-        background-image: radial-gradient(rgba(255, 255, 255, 0.13) 1px,
-                transparent 1px);
-        background-size: 22px 22px;
-        color: #FFFFFF;
-        position: relative;
-    }
-
-    .dodo-login-brand-dot {
-    color: #dc3545;
-    margin: 0;
-    padding: 0;
-}
-
-
 
     @media (max-width: 991.98px) {
         .dodo-login-brand-panel {
@@ -282,6 +287,18 @@ Iniciar sesión | Dodo
 
         <!-- PANEL IZQUIERDO -->
         <div class="col-lg-7 d-flex align-items-center justify-content-center p-4 p-md-5 dodo-login-brand-panel">
+
+            <!-- Figuras abstractas de líneas -->
+            <svg class="dodo-login-abstract-lines" viewBox="0 0 900 900" fill="none" aria-hidden="true">
+                <circle cx="760" cy="140" r="210" stroke="rgba(255,255,255,0.10)" stroke-width="1.2" />
+                <circle cx="760" cy="140" r="155" stroke="rgba(255,255,255,0.07)" stroke-width="1" stroke-dasharray="6 8" />
+                <path d="M-80 740 C 170 610, 310 830, 560 660 S 850 560, 980 640" stroke="rgba(255,255,255,0.12)" stroke-width="1.4" />
+                <path d="M-40 805 C 210 675, 350 885, 610 715 S 870 620, 995 700" stroke="rgba(255,255,255,0.07)" stroke-width="1" />
+                <path d="M630 -40 L 940 270" stroke="rgba(255,255,255,0.09)" stroke-width="1.2" />
+                <path d="M685 -40 L 965 240" stroke="rgba(255,255,255,0.06)" stroke-width="1" />
+                <rect x="640" y="540" width="180" height="180" rx="28" transform="rotate(-18 640 540)" stroke="rgba(255,255,255,0.08)" stroke-width="1.2" />
+                <path d="M90 120 Q 240 40 360 150" stroke="rgba(255,255,255,0.08)" stroke-width="1.2" />
+            </svg>
 
             <div class="dodo-login-content">
 
@@ -393,12 +410,12 @@ Iniciar sesión | Dodo
                         Dodo<span class="dodo-login-brand-dot">.</span>
                     </span>
 
-                    <span class="dodo-login-brand-sub" >
+                    <span class="dodo-login-brand-sub">
                         SISTEMA DE FARMACIAS EN LINEA
                     </span>
                 </div>
 
-                <h2 class="dodo-login-title mb-2">
+                <h2 class="dodo-login-title mb-1">
                     Iniciar sesión
                 </h2>
 
@@ -424,7 +441,7 @@ Iniciar sesión | Dodo
                             placeholder="nombre@farmacia.com" autocomplete="username" required>
                     </div>
 
-                    <div class="mb-4">
+                    <div class="mb-3">
                         <label for="contrasenia" class="form-label">
                             Contraseña
                         </label>
@@ -440,8 +457,7 @@ Iniciar sesión | Dodo
                         </div>
                     </div>
 
-
-                    <button type="submit" class="btn dodo-login-submit w-100">
+                    <button type="submit" class="btn dodo-login-submit w-100 mt-2">
                         Ingresar a Dodo
                     </button>
 
@@ -456,7 +472,6 @@ Iniciar sesión | Dodo
 
     </div>
 </div>
-
 
 <script>
     const passwordInput = document.getElementById('contrasenia');
@@ -477,6 +492,5 @@ Iniciar sesión | Dodo
         );
     });
 </script>
-
 
 {% endblock %}
